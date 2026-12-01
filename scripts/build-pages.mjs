@@ -93,6 +93,7 @@ if (!base) {
     'ExpiresByType image/jpeg "access plus 30 days"',
     'ExpiresByType image/png "access plus 30 days"',
     'ExpiresByType image/svg+xml "access plus 30 days"',
+    'ExpiresByType video/mp4 "access plus 30 days"',
     'ExpiresByType font/woff2 "access plus 1 year"',
     'ExpiresByType text/css "access plus 1 year"',
     'ExpiresByType application/javascript "access plus 1 year"',

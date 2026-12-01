@@ -6,6 +6,7 @@ import { buildMetadata, organizationLd, websiteLd } from "@/lib/seo";
 import { availableLocales } from "@/lib/routes";
 import { IS_PREVIEW } from "@/lib/env";
 import { Pic } from "@/components/Pic";
+import { HeroVideo } from "@/components/HeroVideo";
 import { OfferCard } from "@/components/OfferCard";
 import { LeadBlock } from "@/components/LeadBlock";
 import { PartnerBlock } from "@/components/PartnerBlock";
@@ -50,7 +51,7 @@ export default async function Home({ params }: P) {
       <JsonLd data={[organizationLd(locale), websiteLd(locale)]} />
 
       <section className="hero">
-        <Pic id="snowboarder-powder-spray" locale={locale} sizes="100vw" priority className="hero__img" />
+        <HeroVideo />
         <div className="wrap hero__body">
           <h1>
             <span>{h1a}</span> <em>{h1em}</em> <span>{h1b}</span>

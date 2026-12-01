@@ -179,5 +179,50 @@
       "ru": "Инструктор Almaty Snowboard School в горах",
       "en": "Almaty Snowboard School instructor in the mountains"
     }
+  },
+  "kids-ski-lesson-first-turns": {
+    "src": "/images/kids-ski-lesson-first-turns.jpg",
+    "width": 1800,
+    "height": 1200,
+    "alt": {
+      "ru": "Инструктор школы ведёт маленькую лыжницу на палке по учебному склону",
+      "en": "School instructor guiding a young skier with a pole on the learning slope"
+    }
+  },
+  "ski-instructor-on-slope": {
+    "src": "/images/ski-instructor-on-slope.jpg",
+    "width": 1350,
+    "height": 1800,
+    "alt": {
+      "ru": "Инструктор школы на лыжах позирует на склоне в снегопад",
+      "en": "School ski instructor posing on the slope during snowfall"
+    }
+  },
+  "ski-instructor-night-flag": {
+    "src": "/images/ski-instructor-night-flag.jpg",
+    "width": 1202,
+    "height": 1800,
+    "alt": {
+      "ru": "Инструктор с флагом Казахстана на вечернем склоне",
+      "en": "Instructor with the flag of Kazakhstan on the slope at night"
+    }
+  },
+  "family-snowboard-day": {
+    "src": "/images/family-snowboard-day.jpg",
+    "width": 1000,
+    "height": 1470,
+    "alt": {
+      "ru": "Папа с ребёнком и сноубордами перед уроком в горах",
+      "en": "Father and child with snowboards before a lesson in the mountains"
+    }
+  },
+  "hero-snowboard-poster": {
+    "src": "/images/hero-snowboard-poster.jpg",
+    "width": 720,
+    "height": 1280,
+    "alt": {
+      "ru": "Ребёнок катается на сноуборде на фоне гор",
+      "en": "Child snowboarding with mountains behind"
+    }
   }
 }

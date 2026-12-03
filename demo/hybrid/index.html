@@ -181,7 +181,7 @@ p{margin:0 0 1em}
 .place img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1)}
 .place__ph{aspect-ratio:4/3;display:grid;place-items:center;background:var(--field);color:var(--line)}
 .place__ph svg{width:46%}
-.place div{padding:16px}
+.place div{padding:20px;border-top:4px solid var(--accent)}
 .place h3{text-transform:uppercase;font-size:18px;margin-bottom:6px}
 .place p{font-size:14px;color:var(--ink-2);margin:0}
 @media (max-width:960px){.places{grid-template-columns:1fr 1fr}}
@@ -272,7 +272,7 @@ input[type=date]{min-width:0}
     <div class="wrap">
       <div class="hero__top">
         <span>Школа сноуборда и горных лыж · Алматы</span>
-        <span class="dot">Сезон 2026/27 · запись открыта</span>
+        <span class="dot">Запись: +7 777 525 98 85</span>
       </div>
       <h1>Встань на <em id="h1disc">сноуборд</em></h1>
       <ul class="creds">
@@ -283,11 +283,11 @@ input[type=date]{min-width:0}
       </ul>
       <div class="formats">
         <a class="fcard" href="#book" data-book="group-2h">
-          <img data-img-snowboard="snowboard-group-summit" data-img-ski="kids-ski-lesson-first-turns" src="../images/snowboard-group-summit-1080w.webp" alt="" loading="eager">
+          <img data-img-snowboard="snowboard-instructor-backlit-turn" data-img-ski="kids-ski-lesson-first-turns" src="../images/snowboard-instructor-backlit-turn-1080w.webp" alt="" loading="eager">
           <div class="fcard__tag"><span>01 · В группе</span><span>2–5 человек</span></div>
           <div class="fcard__body">
             <h2>Групповые</h2>
-            <p>Учитесь с друзьями или семьёй: своя компания, общий драйв и цена ниже.</p>
+            <p>Занятие с инструктором в группе. Удобно учиться с друзьями или семьёй, и дешевле.</p>
             <div class="fcard__foot">
               <small>2 часа<br>цена с человека</small>
               <div style="display:flex;align-items:flex-end;gap:12px"><div class="price"><small>&nbsp;</small>40&nbsp;000&nbsp;₸</div><span class="arrow" aria-hidden="true">↗</span></div>
@@ -299,7 +299,7 @@ input[type=date]{min-width:0}
           <div class="fcard__tag"><span>02 · Индивидуально</span><span>Один на один</span></div>
           <div class="fcard__body">
             <h2>Индивидуальные</h2>
-            <p>Инструктор только ваш: свой темп, любой уровень и самый быстрый прогресс.</p>
+            <p>Занятие один на один с инструктором: с нуля или чтобы подтянуть технику.</p>
             <div class="fcard__foot">
               <small>от 1,5 часа<br>цена за урок</small>
               <div style="display:flex;align-items:flex-end;gap:12px"><div class="price"><small>от</small>45&nbsp;000&nbsp;₸</div><span class="arrow" aria-hidden="true">↗</span></div>
@@ -321,7 +321,7 @@ input[type=date]{min-width:0}
   <section class="sec" id="pick">
     <div class="wrap">
       <div class="sec__head rv">
-        <div><p class="kick"><b>01</b> Подбор</p><h2>Три клика —<br>и вы на склоне</h2></div>
+        <div><p class="kick"><b>01</b> Подбор</p><h2>Подберите<br>формат урока</h2></div>
         <p>Ответьте на три вопроса: покажем подходящий формат и точную цену в тенге.</p>
       </div>
       <div class="pick">
@@ -346,12 +346,12 @@ input[type=date]{min-width:0}
             </div></div>
         </div>
         <aside class="rec rv" aria-live="polite">
-          <img id="recImg" src="../images/snowboard-group-summit-1080w.webp" alt="">
+          <img id="recImg" src="../images/snowboard-instructor-backlit-turn-1080w.webp" alt="">
           <div class="rec__b">
             <div class="rec__lbl">Вам подойдёт</div>
             <h3 id="recTitle">Групповой урок</h3>
-            <p id="recText" class="muted">Стойка, торможение и первые повороты на пологом учебном склоне.</p>
-            <p id="recWhy" class="rec__why">В группе своего уровня дешевле и веселее.</p>
+            <p id="recText" class="muted"></p>
+            <p id="recWhy" class="rec__why"></p>
             <dl><div><dt>Длится</dt><dd id="recDur">2 часа</dd></div><div><dt>Состав</dt><dd id="recSize">2–5 человек</dd></div><div><dt>Уровень</dt><dd id="recLvl">с нуля</dd></div></dl>
             <div class="rec__foot">
               <div class="price" id="recPrice">40&nbsp;000&nbsp;₸<small style="margin:6px 0 0">с человека</small></div>
@@ -367,7 +367,7 @@ input[type=date]{min-width:0}
     <div class="wrap">
       <div class="sec__head rv">
         <div><p class="kick"><b>02</b> Программы и цены · <span id="progDisc">сноуборд</span></p><h2>Группа или<br>один на один</h2></div>
-        <p>Цены одинаковые для сноуборда и горных лыж. Прайс школы, сезон 2026/27.</p>
+        <p>Цены одинаковые для сноуборда и горных лыж. Прайс школы от 20.11.2026.</p>
       </div>
       <div class="filters chips" role="group" aria-label="Фильтр программ">
         <button class="chip" type="button" data-f="all" aria-pressed="true">Все</button>
@@ -386,7 +386,7 @@ input[type=date]{min-width:0}
     <div class="wrap">
       <div class="sec__head rv">
         <div><p class="kick"><b>03</b> Как всё проходит</p><h2>От заявки<br>до первого спуска</h2></div>
-        <p>Без сложных форм и предоплаты на сайте: всё согласуем с вами лично.</p>
+        <p>Заявка — это запрос, а не бронирование: формат, инструктора, курорт и время согласуем с вами лично.</p>
       </div>
       <div class="steps rv">
         <div class="step"><h3>Заявка</h3><p>Выберите формат и дату ниже или напишите в WhatsApp: уровень и сколько вас.</p></div>
@@ -400,14 +400,14 @@ input[type=date]{min-width:0}
   <section class="sec" id="team">
     <div class="wrap">
       <div class="sec__head rv">
-        <div><p class="kick"><b>04</b> Инструкторы</p><h2>Те, кто ставит<br>на канты</h2></div>
+        <div><p class="kick"><b>04</b> Инструкторы</p><h2>Инструкторы<br>школы</h2></div>
         <p>Сертифицированные инструкторы с опытом от 10 до 40 лет. Учим сноуборду и горным лыжам: от первого дня до катания вне трасс с гидом.</p>
       </div>
       <div class="team rv">
-        <figure><img src="../images/instructor-portrait-828w.webp" alt="Инструктор школы на склоне"><figcaption><span>Сноуборд · лыжи</span>Наша команда</figcaption></figure>
-        <figure><img src="../images/snowboard-instructor-jump-828w.webp" alt="Инструктор школы в прыжке на сноуборде"><figcaption><span>Сноуборд</span>Техника и фрирайд</figcaption></figure>
-        <figure><img src="../images/ski-instructor-night-flag-828w.webp" alt="Инструктор школы с флагом Казахстана на вечернем склоне"><figcaption><span>Лыжи</span>Ночное катание</figcaption></figure>
-        <figure><img src="../images/kids-ski-lesson-instructor-828w.webp" alt="Инструктор с ребёнком на склоне"><figcaption><span>Дети</span>С 5 лет</figcaption></figure>
+        <figure><img src="../images/instructor-portrait-828w.webp" alt="Инструктор школы на склоне"><figcaption>Инструктор школы</figcaption></figure>
+        <figure><img src="../images/snowboard-instructor-jump-828w.webp" alt="Инструктор школы в прыжке на сноуборде"><figcaption>Сноуборд</figcaption></figure>
+        <figure><img src="../images/ski-instructor-night-flag-828w.webp" alt="Инструктор школы с флагом Казахстана на вечернем склоне"><figcaption>Горные лыжи</figcaption></figure>
+        <figure><img src="../images/kids-ski-lesson-instructor-828w.webp" alt="Инструктор с ребёнком на склоне"><figcaption>Дети с 5 лет</figcaption></figure>
       </div>
     </div>
   </section>
@@ -415,7 +415,7 @@ input[type=date]{min-width:0}
   <section class="sec" id="ask">
     <div class="wrap">
       <div class="sec__head rv">
-        <div><p class="kick"><b>05</b> Спросите инструктора</p><h2>Частые<br>вопросы</h2></div>
+        <div><p class="kick"><b>05</b> Вопросы и ответы</p><h2>Частые<br>вопросы</h2></div>
         <p>Выберите вопрос: ответ появится справа. Не нашли свой — напишите нам в WhatsApp.</p>
       </div>
       <div class="ask rv">
@@ -433,10 +433,10 @@ input[type=date]{min-width:0}
         <p>Курорт, время и место встречи с инструктором согласуем при записи.</p>
       </div>
       <div class="places rv">
-        <article class="place"><img src="../images/shymbulak-slopes-blue-sky-828w.webp" alt="Склоны Шымбулака"><div><h3>Шымбулак</h3><p>Главный горнолыжный курорт Алматы над Медеу: и для первых занятий, и для длинных трасс.</p></div></article>
-        <article class="place"><img src="../images/ak-bulak-resort-winter-828w.webp" alt="Курорт Ак-Булак зимой"><div><h3>Ак-Булак</h3><p>Курорт в Талгарском ущелье. Спокойная атмосфера для обучения и семейного отдыха.</p></div></article>
-        <article class="place"><img src="../images/shymbulak-peak-winter-828w.webp" alt="Заснеженные горы под Алматы"><div><h3>Ой-Карагай</h3><p>Горнолыжный курорт под Алматы, одна из четырёх площадок школы.</p></div></article>
-        <article class="place"><img src="../images/trans-ili-alatau-panorama-828w.webp" alt="Панорама Заилийского Алатау зимой"><div><h3>Лесная Сказка</h3><p>Курорт в горах под Алматы: здесь тоже можно взять урок с инструктором школы.</p></div></article>
+        <article class="place"><div><h3>Шымбулак</h3><p>Главный горнолыжный курорт Алматы над Медеу: и для первых занятий, и для длинных трасс.</p></div></article>
+        <article class="place"><div><h3>Ак-Булак</h3><p>Курорт в Талгарском ущелье. Спокойная атмосфера для обучения и семейного отдыха.</p></div></article>
+        <article class="place"><div><h3>Ой-Карагай</h3><p>Горнолыжный курорт под Алматы, одна из четырёх площадок школы.</p></div></article>
+        <article class="place"><div><h3>Лесная Сказка</h3><p>Курорт в горах под Алматы: здесь тоже можно взять урок с инструктором школы.</p></div></article>
       </div>
     </div>
   </section>
@@ -444,7 +444,7 @@ input[type=date]{min-width:0}
   <section class="sec" id="book">
     <div class="wrap">
       <div class="sec__head rv">
-        <div><p class="kick"><b>07</b> Запись</p><h2>Займите место<br>на склоне</h2></div>
+        <div><p class="kick"><b>07</b> Запись</p><h2>Запись<br>на занятие</h2></div>
         <p>Заявка откроется в WhatsApp уже заполненной: вам останется нажать «Отправить». Это запрос, а не бронирование: время и инструктора подтвердим в ответ.</p>
       </div>
       <div class="book">
@@ -513,13 +513,13 @@ input[type=date]{min-width:0}
   const img = (name, w = 1080) => `../images/${name}-${w}w.webp`;
   // Prices: content/prices.json (owner's price list, 20.11.2026). Same for snowboard and ski.
   const P = [
-    { k: "group-2h", cat: "group", title: "Групповой урок", text: "Стойка, торможение и повороты в компании своего уровня. Удобно с друзьями или семьёй.", dur: "2 часа", size: "2–5 человек", price: 40000, unit: "person", tags: ["В группе", "Новичкам и продолжающим"] },
+    { k: "group-2h", cat: "group", title: "Групповой урок", text: "Занятие с инструктором в группе от 2 до 5 человек, 2 часа.", dur: "2 часа", size: "2–5 человек", price: 40000, unit: "person", tags: ["В группе", "Новичкам и продолжающим"] },
     { k: "private-1-5h", cat: "private", title: "Индивидуальный 1,5 часа", text: "Один на один с инструктором: с нуля или чтобы подтянуть технику.", dur: "1,5 часа", size: "1 человек", price: 45000, unit: "lesson", tags: ["Индивидуально", "Любой уровень"] },
-    { k: "private-2h", cat: "private", title: "Индивидуальный 2 часа", text: "Оптимально для первого раза: успеете поставить стойку и съехать самостоятельно.", dur: "2 часа", size: "1 человек", price: 60000, unit: "lesson", tags: ["Индивидуально", "Любой уровень"] },
-    { k: "half-day", cat: "private", title: "Полдня с инструктором", text: "Три часа на склоне: разбор техники, крутые трассы, работа над ошибками.", dur: "3 часа", size: "индивидуально", price: 120000, unit: "lesson", tags: ["Индивидуально", "Техника"] },
-    { k: "full-day", cat: "private", title: "Полный день", text: "Весь день с личным инструктором: максимум прогресса за один выезд.", dur: "6 часов", size: "индивидуально", price: 240000, unit: "lesson", tags: ["Индивидуально", "Весь день"] },
-    { k: "night-2h", cat: "private", title: "Ночное катание", text: "Урок на вечернем освещённом склоне, когда на трассах свободнее.", dur: "2 часа", size: "индивидуально", price: 80000, unit: "lesson", tags: ["Индивидуально", "Вечер"] },
-    { k: "kids", cat: "kids", title: "Детские тренировки", text: "Сноуборд и горные лыжи для детей от 5 лет: индивидуально или в детской группе.", dur: "1,5 часа", size: "с 5 лет", price: 0, unit: "", tags: ["Детям", "С 5 лет"] },
+    { k: "private-2h", cat: "private", title: "Индивидуальный 2 часа", text: "Для первого раза подходит урок на 2 часа: стойка, торможение и первые повороты на пологом учебном склоне.", dur: "2 часа", size: "1 человек", price: 60000, unit: "lesson", tags: ["Индивидуально", "Любой уровень"] },
+    { k: "half-day", cat: "private", title: "Полдня с инструктором", text: "Три часа один на один с инструктором.", dur: "3 часа", size: "индивидуально", price: 120000, unit: "lesson", tags: ["Индивидуально", "3 часа"] },
+    { k: "full-day", cat: "private", title: "Полный день", text: "Шесть часов один на один с инструктором.", dur: "6 часов", size: "индивидуально", price: 240000, unit: "lesson", tags: ["Индивидуально", "6 часов"] },
+    { k: "night-2h", cat: "private", title: "Ночное катание", text: "Ночное катание с инструктором, 2 часа.", dur: "2 часа", size: "индивидуально", price: 80000, unit: "lesson", tags: ["Индивидуально", "2 часа"] },
+    { k: "kids", cat: "kids", title: "Детские тренировки", text: "Сноуборд и горные лыжи для детей от 5 лет. Формат — индивидуально или в детской группе — согласуем с родителями.", dur: "1,5 часа", size: "с 5 лет", price: 0, unit: "", tags: ["Детям", "С 5 лет"] },
     { k: "off-piste", cat: "free", title: "Вне трасс с гидом", text: "Выезд для опытных райдеров. Маршрут выбираем по снегу, погоде и подготовке группы.", dur: "полный день", size: "опытным", price: 0, unit: "", tags: ["Вне трасс", "Опытным"] },
   ];
   const byK = Object.fromEntries(P.map(p => [p.k, p]));
@@ -555,21 +555,21 @@ input[type=date]{min-width:0}
   $$("[data-disc]").forEach(b => b.addEventListener("click", () => setDisc(b.dataset.disc)));
 
   // Picker
-  const recImg = { "group-2h": "snowboard-group-summit", "private-1-5h": "snowboard-instructor-carving", "private-2h": "snowboard-instructor-carving", "half-day": "snowboard-instructor-backlit-turn", "night-2h": "ski-instructor-night-carving", kids: "kids-ski-lesson-first-turns", "off-piste": "freeride-tracks-from-above" };
+  const recImg = { "group-2h": "snowboard-instructor-backlit-turn", "private-1-5h": "snowboard-instructor-carving", "private-2h": "snowboard-instructor-carving", "half-day": "snowboarder-shymbulak-slope", "night-2h": "ski-instructor-night-carving", kids: "kids-ski-lesson-first-turns", "off-piste": "snowboard-instructor-jump" };
   const recImgSki = { "group-2h": "kids-ski-lesson-first-turns", "private-1-5h": "ski-instructor-carving", "private-2h": "ski-instructor-carving", "half-day": "ski-instructor-on-slope" };
   function pick() {
     const { who, level, prio } = state;
-    if (who === "kid") return ["kids", "Игровой формат с инструктором, без страха и скучных лекций. Формат и цену согласуем с родителями."];
+    if (who === "kid") return ["kids", "Детское занятие длится полтора часа. Формат и цену согласуем с родителями при записи."];
     if (level === "free") return ["off-piste", "Нужно уверенно ехать по красным и чёрным трассам, лавинное снаряжение и умение им пользоваться."];
-    if (prio === "night") return ["night-2h", "Вечером на трассах свободнее, а освещённый склон выглядит особенно красиво."];
-    if (prio === "price" || who === "company") return ["group-2h", "В группе своего уровня дешевле и веселее: прогресс идёт вместе со всеми."];
-    if (level === "ride") return ["half-day", "Три часа один на один: успеем разобрать технику и выехать на крутые трассы."];
-    return ["private-2h", "Инструктор только ваш: за два часа большинство новичков уже спускаются сами."];
+    if (prio === "night") return ["night-2h", "Ночное катание: 2 часа с инструктором."];
+    if (prio === "price" || who === "company") return ["group-2h", "Удобно учиться с друзьями или семьёй, и дешевле, чем индивидуально."];
+    if (level === "ride") return ["half-day", "Индивидуальный формат подходит, если хотите прогрессировать быстрее или работаете над конкретной техникой."];
+    return ["private-2h", "Для первого раза подходит индивидуальный урок на 2 часа."];
   }
   const lvlTxt = { zero: "с нуля", ride: "продолжающий", free: "опытный" };
   function renderRec() {
     const [k, why] = pick(), p = byK[k];
-    const name = (state.disc === "ski" && recImgSki[k]) || recImg[k] || "snowboard-group-summit";
+    const name = (state.disc === "ski" && recImgSki[k]) || recImg[k] || "snowboard-instructor-backlit-turn";
     $("#recImg").src = img(name);
     $("#recTitle").textContent = p.title; $("#recText").textContent = p.text; $("#recWhy").textContent = why;
     $("#recDur").textContent = p.dur; $("#recSize").textContent = p.size; $("#recLvl").textContent = state.who === "kid" ? "дети с 5 лет" : lvlTxt[state.level];

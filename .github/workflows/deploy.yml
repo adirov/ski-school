@@ -13,6 +13,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   domain:
+    # Commits marked [demo-only] change only the Pages demo (demo/), so snow-school.kz is not rebuilt or redeployed.
+    if: ${{ !contains(github.event.head_commit.message, '[demo-only]') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -67,6 +69,8 @@ jobs:
           # Preview copy: canonical and sitemap point to the real domain, indexing off.
           NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://snow-school.kz' }}
           NEXT_PUBLIC_ALLOW_INDEXING: "0"
+      # Design demos for the client (Pages only, never on snow-school.kz): demo/<name>/ → /ski-school/<name>/
+      - run: cp -r demo/hybrid out/hybrid
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

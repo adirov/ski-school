@@ -32,7 +32,7 @@ h2{font-size:clamp(30px,4.4vw,58px)}
 h3{font-size:clamp(19px,1.8vw,24px);font-weight:700;line-height:1.15}
 p{margin:0 0 1em}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
-.kick{display:flex;gap:12px;align-items:baseline;font:700 12px/1.3 var(--fd);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.kick{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font:700 12px/1.3 var(--fd);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
 .kick b{color:var(--yellow);font-weight:800}
 .muted{color:var(--muted)}
 .sec{padding-block:clamp(56px,8vw,110px);border-top:1px solid var(--line)}
@@ -88,7 +88,8 @@ p{margin:0 0 1em}
 .fcard__tag span:first-child{color:var(--yellow)}
 .fcard--t .fcard__tag span:first-child{color:var(--accent-ink)}
 .fcard__body{padding:20px}
-.fcard h2{font-size:clamp(28px,3.6vw,48px);margin:0 0 6px}
+.fcard h2{font-size:clamp(24px,3.6vw,48px);margin:0 0 6px;overflow-wrap:anywhere}
+@media (max-width:380px){.fcard h2{font-size:22px}.fcard__tag span:last-child{display:none}}
 .fcard p{color:var(--ink-2);margin:0 0 16px;max-width:26em}
 .fcard__foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:1px solid #ffffff26;padding-top:14px}
 .fcard__foot small{font:700 11px/1.35 var(--fd);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -154,7 +155,7 @@ p{margin:0 0 1em}
 /* first lesson + team */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;border-top:1px solid var(--line)}
 .step{padding:24px 22px 8px 0;position:relative}
-.step::before{counter-increment:s;content:"0" counter(s);display:block;font:900 44px/1 var(--fd);color:transparent;-webkit-text-stroke:1px var(--accent);margin-bottom:14px}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font:900 44px/1 var(--fd);color:var(--accent);margin-bottom:14px}
 .step::after{content:"";position:absolute;top:-4px;left:0;width:8px;height:8px;border-radius:50%;background:var(--yellow)}
 .step p{color:var(--ink-2);font-size:15px}
 @media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
@@ -193,8 +194,8 @@ p{margin:0 0 1em}
 .form fieldset{border:0;margin:0;padding:0}
 .form legend,.form label{display:block;font:700 11px/1.3 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.opt{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:12px 14px;text-align:left;width:100%}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.opt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:12px 14px;text-align:left;width:100%}
 .opt[aria-pressed=true]{border-color:var(--yellow);background:#f3c62314}
 .opt b{font-weight:600}
 .opt small{display:block;color:var(--muted);font-size:13px}
@@ -203,6 +204,7 @@ input,select,textarea{width:100%;min-height:50px;background:var(--field);border:
 input[type=date]{min-width:0}
 .stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--r);background:var(--field);min-height:50px}
 .stepper button{width:50px;height:48px;border:0;background:none;font:800 20px/1 var(--fd)}
+.stepper button:disabled{opacity:.3;cursor:not-allowed}
 .stepper output{flex:1;text-align:center;font:800 18px/1 var(--fd)}
 .err{color:#ff8a7a;font-size:14px;margin:6px 0 0}
 .pass{position:sticky;top:90px;background:var(--ink);color:var(--on);border-radius:10px;overflow:hidden;box-shadow:0 30px 60px #0008}
@@ -283,7 +285,7 @@ input[type=date]{min-width:0}
       </ul>
       <div class="formats">
         <a class="fcard" href="#book" data-book="group-2h">
-          <img data-img-snowboard="snowboard-instructor-backlit-turn" data-img-ski="kids-ski-lesson-first-turns" src="../images/snowboard-instructor-backlit-turn-1080w.webp" alt="" loading="eager">
+          <img data-img-snowboard="snowboard-instructor-backlit-turn" data-img-ski="ski-instructor-on-slope" src="../images/snowboard-instructor-backlit-turn-1080w.webp" alt="" loading="eager">
           <div class="fcard__tag"><span>01 · В группе</span><span>2–5 человек</span></div>
           <div class="fcard__body">
             <h2>Групповые</h2>
@@ -345,7 +347,7 @@ input[type=date]{min-width:0}
               <button class="chip" type="button" data-v="night" aria-pressed="false">Покататься вечером</button>
             </div></div>
         </div>
-        <aside class="rec rv" aria-live="polite">
+        <div class="rec rv" aria-live="polite">
           <img id="recImg" src="../images/snowboard-instructor-backlit-turn-1080w.webp" alt="">
           <div class="rec__b">
             <div class="rec__lbl">Вам подойдёт</div>
@@ -468,7 +470,7 @@ input[type=date]{min-width:0}
           <button class="btn btn--y" type="submit" style="justify-self:start">Отправить в WhatsApp →</button>
           <p class="muted" style="font-size:14px;margin:0">Или позвоните: <a href="tel:+77775259885">+7 777 525 98 85</a>, Артур Ковалевский.</p>
         </form>
-        <aside class="pass" aria-live="polite" aria-label="Ваш урок-пасс">
+        <div class="pass" role="status" aria-live="polite" aria-label="Ваш урок-пасс">
           <div class="pass__top"><img src="../brand/logo.svg" alt=""><span>Almaty Snowboard School<br>урок-пасс</span></div>
           <div class="pass__b">
             <div class="lbl" id="passDisc">Сноуборд</div>
@@ -504,7 +506,7 @@ input[type=date]{min-width:0}
     <span class="demo-note">Демо-версия дизайна · не индексируется</span>
   </div>
 </footer>
-<div class="mbar"><a class="btn btn--g" href="tel:+77775259885">Позвонить</a><a class="btn btn--y" href="#book">Записаться</a></div>
+<nav class="mbar" aria-label="Быстрая запись"><a class="btn btn--g" href="tel:+77775259885">Позвонить</a><a class="btn btn--y" href="#book">Записаться</a></nav>
 
 <script>
 (() => {
@@ -556,7 +558,7 @@ input[type=date]{min-width:0}
 
   // Picker
   const recImg = { "group-2h": "snowboard-instructor-backlit-turn", "private-1-5h": "snowboard-instructor-carving", "private-2h": "snowboard-instructor-carving", "half-day": "snowboarder-shymbulak-slope", "night-2h": "ski-instructor-night-carving", kids: "kids-ski-lesson-first-turns", "off-piste": "snowboard-instructor-jump" };
-  const recImgSki = { "group-2h": "kids-ski-lesson-first-turns", "private-1-5h": "ski-instructor-carving", "private-2h": "ski-instructor-carving", "half-day": "ski-instructor-on-slope" };
+  const recImgSki = { "group-2h": "ski-instructor-on-slope", "private-1-5h": "ski-instructor-carving", "private-2h": "ski-instructor-carving", "half-day": "ski-instructor-on-slope" };
   function pick() {
     const { who, level, prio } = state;
     if (who === "kid") return ["kids", "Детское занятие длится полтора часа. Формат и цену согласуем с родителями при записи."];
@@ -573,7 +575,7 @@ input[type=date]{min-width:0}
     $("#recImg").src = img(name);
     $("#recTitle").textContent = p.title; $("#recText").textContent = p.text; $("#recWhy").textContent = why;
     $("#recDur").textContent = p.dur; $("#recSize").textContent = p.size; $("#recLvl").textContent = state.who === "kid" ? "дети с 5 лет" : lvlTxt[state.level];
-    $("#recPrice").innerHTML = `${priceTxt(p)}<small style="margin:6px 0 0">${unitTxt(p)}</small>`;
+    $("#recPrice").innerHTML = `${priceTxt(p)}<small style="margin:6px 0 0">${p.price ? unitTxt(p) : "подскажем при записи"}</small>`;
     $("#recBtn").dataset.book = k;
   }
   $$("[data-q]").forEach(g => g.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
@@ -586,14 +588,18 @@ input[type=date]{min-width:0}
   $$("[data-opt]").forEach(b => b.addEventListener("click", () => setProg(b.dataset.opt)));
   document.addEventListener("click", e => { const a = e.target.closest("[data-book]"); if (a) setProg(a.dataset.book); });
   const ppl = $("#ppl");
-  $("#pMinus").addEventListener("click", () => { state.ppl = Math.max(1, state.ppl - 1); renderPass(); });
-  $("#pPlus").addEventListener("click", () => { state.ppl = Math.min(state.prog === "group-2h" ? 5 : 10, state.ppl + 1); renderPass(); });
-  $("#fDate").min = new Date().toISOString().slice(0, 10);
+  $("#pMinus").addEventListener("click", () => { state.ppl--; renderPass(); });
+  $("#pPlus").addEventListener("click", () => { state.ppl++; renderPass(); });
+  // Group 2–5 people (prices.json); private formats are one-on-one; kids and off-piste: agreed on request.
+  const pplRange = p => p.cat === "group" ? [2, 5] : p.cat === "private" ? [1, 1] : [1, 10];
+  const now = new Date(); $("#fDate").min = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const dateRu = d => new Date(d + "T12:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
   $("#fDate").addEventListener("change", renderPass);
   function total(p) { return !p.price ? 0 : p.unit === "person" ? p.price * state.ppl : p.price; }
   function renderPass() {
     const p = byK[state.prog];
-    if (state.prog === "group-2h" && state.ppl > 5) state.ppl = 5;
+    const [lo, hi] = pplRange(p); state.ppl = Math.min(hi, Math.max(lo, state.ppl));
+    $("#pMinus").disabled = state.ppl <= lo; $("#pPlus").disabled = state.ppl >= hi;
     ppl.textContent = state.ppl;
     $("#passDisc").textContent = state.disc === "ski" ? "Горные лыжи" : "Сноуборд";
     $("#passTitle").textContent = p.title;
@@ -611,8 +617,8 @@ input[type=date]{min-width:0}
     if (!name) { err.hidden = false; $("#fName").setAttribute("aria-invalid", "true"); $("#fName").focus(); return; }
     err.hidden = true; $("#fName").removeAttribute("aria-invalid");
     const p = byK[state.prog], d = $("#fDate").value;
-    const lines = ["Здравствуйте! Хочу записаться на занятие.", `Имя: ${name}`, `Дисциплина: ${state.disc === "ski" ? "горные лыжи" : "сноуборд"}`, `Программа: ${p.title} (${p.dur})`,
-      d && `Дата: ${d}`, `Человек: ${state.ppl}`, $("#fLvl").value && `Уровень: ${$("#fLvl").value}`, $("#fCom").value.trim() && `Комментарий: ${$("#fCom").value.trim()}`].filter(Boolean);
+    const lines = ["Здравствуйте! Хочу записаться на занятие.", `Имя: ${name}`, `Дисциплина: ${state.disc === "ski" ? "горные лыжи" : "сноуборд"}`, `Программа: ${p.title}${p.title.includes(p.dur) ? "" : ` (${p.dur})`}`,
+      d && `Дата: ${dateRu(d)}`, `Человек: ${state.ppl}`, $("#fLvl").value && `Уровень: ${$("#fLvl").value}`, $("#fCom").value.trim() && `Комментарий: ${$("#fCom").value.trim()}`].filter(Boolean);
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
   });
 
@@ -643,6 +649,7 @@ input[type=date]{min-width:0}
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -8% 0px" }) : null;
   $$(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
 
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { const v = $(".hero__video video"); v.removeAttribute("autoplay"); v.pause(); }
   setProg("group-2h"); renderRec();
 })();
 </script>

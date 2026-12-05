@@ -128,8 +128,8 @@ export function Booking({
     <section id="booking" className="relative px-4 py-20 lg:px-10 lg:py-32">
       <SectionHead
         index="06"
-        kicker={t('Запись', 'Booking')}
-        title={t(<>Займи место<br />на склоне</>, <>Save your spot<br />on the slope</>)}
+        kicker={t('Записаться', 'Book a lesson')}
+        title={t(<>Записаться<br />на урок</>, <>Book<br />a lesson</>)}
       >
         <p className="max-w-xs text-sm text-mute">
           {t(
@@ -385,8 +385,8 @@ export function Booking({
             <div className="p-6 lg:p-8">
               <div className="flex items-start justify-between gap-4">
                 <p className="eyebrow">
-                  <span className="max-sm:hidden">Snowboard School · </span>
-                  {t('урок-пасс', 'lesson pass')}
+                  <span className="max-sm:hidden">Almaty Snowboard School · </span>
+                  {t('заявка', 'request')}
                 </p>
                 <p className="eyebrow text-ink/55">{resortName}</p>
               </div>

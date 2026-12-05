@@ -42,10 +42,10 @@ export function img(id: string, w: number) {
 }
 
 export const DISCIPLINE: Record<Discipline, { label: string; word: string; lesson: string }> = {
-  ski: { label: t('Лыжи', 'Ski'), word: t('лыжи', 'skis'), lesson: t('урок по лыжам', 'ski lesson') },
+  ski: { label: t('Лыжи', 'Ski'), word: t('горных лыж', 'to ski'), lesson: t('урок по лыжам', 'ski lesson') },
   board: {
     label: t('Сноуборд', 'Snowboard'),
-    word: t('доску', 'a board'),
+    word: t('сноуборда', 'to snowboard'),
     lesson: t('урок по сноуборду', 'snowboard lesson'),
   },
 }
@@ -79,7 +79,7 @@ export const FORMAT: Record<
   }
 > = {
   group: {
-    label: t('Групповые', 'Group'),
+    label: t('Групповые уроки', 'Group lessons'),
     one: t('Групповой', 'Group'),
     tag: t('Группа', 'Group'),
     lead: t(
@@ -97,7 +97,7 @@ export const FORMAT: Record<
     hex: '#f1ed0e',
   },
   solo: {
-    label: t('Индивидуальные', 'Private'),
+    label: t('Индивидуальные уроки', 'Private lessons'),
     one: t('Индивидуальный', 'Private'),
     tag: t('Индивидуально', 'Private'),
     lead: t(
@@ -237,7 +237,7 @@ function programs(d: Discipline): Program[] {
       ...solo,
       id: `${d}-kids`,
       discipline: d,
-      name: t('Дети с 5 лет', 'Kids from 5'),
+      name: t('Детские тренировки', 'Kids training'),
       blurb: t(
         'Занятие для детей от 5 лет. Формат, индивидуально или в детской группе, согласуем с родителями.',
         'Lessons for children from age 5. We agree the format, private or in a kids group, with the parents.',
@@ -304,25 +304,25 @@ export interface Coach {
 export const COACHES: Coach[] = [
   {
     discipline: 'ski',
-    role: t('Горные лыжи', 'Skiing'),
+    role: t('Горные лыжи', 'Ski lessons'),
     note: t('От первого плуга до карвинга', 'From the first snowplough to carving'),
     photo: PHOTOS.skiCarve,
   },
   {
     discipline: 'board',
-    role: t('Сноуборд', 'Snowboarding'),
+    role: t('Сноуборд', 'Snowboard lessons'),
     note: t('От первой стойки до резаных дуг', 'From your first stance to carved turns'),
     photo: PHOTOS.boardCarve,
   },
   {
     discipline: 'ski',
-    role: t('Детские занятия', 'Kids lessons'),
+    role: t('Детские тренировки', 'Kids training'),
     note: t('Детей учим с 5 лет', 'We teach children from age 5'),
     photo: PHOTOS.kidsInstructor,
   },
   {
     discipline: 'board',
-    role: t('Техника и вне трасс', 'Technique and off-piste'),
+    role: t('Вне трасс с гидом', 'Off-piste with a guide'),
     note: t('Для тех, кто уже уверенно катается', 'For confident riders'),
     photo: PHOTOS.boardBacklit,
   },

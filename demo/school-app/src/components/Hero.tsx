@@ -78,7 +78,7 @@ function Panel({
       transition={{ type: 'spring', stiffness: 220, damping: 30 }}
       style={{ flexBasis: 0 }}
       className="group @container relative min-h-44 cursor-pointer overflow-hidden bg-coal text-left md:min-h-[320px] [@media(hover:hover)_and_(pointer:fine)]:cursor-none"
-      aria-label={`${f.label} ${t('уроки, от', 'lessons, from')} ${tenge(minPrice(discipline, format))}`}
+      aria-label={`${f.label} ${t('от', 'from')} ${tenge(minPrice(discipline, format))}`}
     >
       <div className="hero-panel absolute inset-0">
         <AnimatePresence initial={false}>
@@ -258,7 +258,7 @@ export function Hero({
         <div className="px-4 pt-5 lg:px-10 lg:pt-8">
           <div className="eyebrow flex flex-wrap justify-between gap-x-8 gap-y-2 text-mute">
             <span className="hero-fade">
-              Almaty Snowboard School<span className="max-sm:hidden"> · {t('лыжи и сноуборд', 'ski & snowboard')}</span>
+              Almaty Snowboard School<span className="max-sm:hidden"> · {t('школа сноуборда и горных лыж в Алматы', 'snowboard and ski school in Almaty')}</span>
             </span>
             <span className="hero-fade flex items-center gap-2 max-sm:hidden">
               <span className="size-1.5 animate-pulse rounded-full bg-sun" />
@@ -266,7 +266,7 @@ export function Hero({
             </span>
           </div>
           <h1 className="display mt-3 text-[clamp(2.6rem,7.6vw,7.75rem)] sm:mt-4">
-            <Chars text={t('Встань на', 'Get on')} />
+            <Chars text={t('Уроки', 'Learn')} />
             <span className="-mx-[0.08em] inline-block overflow-hidden px-[0.08em] pt-[0.08em] align-bottom">
               <span className="hero-char inline-block">
                 <AnimatePresence mode="wait" initial={false}>

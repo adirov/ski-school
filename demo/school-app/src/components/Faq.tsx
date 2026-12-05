@@ -39,7 +39,7 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0)
   return (
     <section id="faq" className="relative px-4 py-20 lg:px-10 lg:py-32">
-      <SectionHead index="07" kicker={t('Вопросы', 'FAQ')} title={t(<>Частые<br />вопросы</>, <>Common<br />questions</>)} />
+      <SectionHead index="07" kicker={t('Вопросы', 'FAQ')} title={t(<>Вопросы</>, <>FAQ</>)} />
       <Reveal className="mx-auto max-w-4xl">
         {ITEMS.map((item, i) => {
           const active = open === i

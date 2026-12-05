@@ -41,7 +41,7 @@ export function Coaches({ discipline }: { discipline: Discipline }) {
       <SectionHead
         index="03"
         kicker={t('Инструкторы', 'Instructors')}
-        title={t(<>Те, кто ставит<br />на канты</>, <>The people<br />on your edges</>)}
+        title={t(<>Наши<br />инструкторы</>, <>Our<br />instructors</>)}
       >
         <p className="max-w-xs text-sm text-mute">
           {t(

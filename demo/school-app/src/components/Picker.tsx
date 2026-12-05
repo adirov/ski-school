@@ -95,8 +95,8 @@ export function Picker({ discipline, onBook }: { discipline: Discipline; onBook:
     <section id="picker" className="relative px-4 py-20 lg:px-10 lg:py-32">
       <SectionHead
         index="01"
-        kicker={t('Подбор', 'Finder')}
-        title={t(<>Три клика —<br />и ты на склоне</>, <>Three clicks<br />to the slope</>)}
+        kicker={t('Подобрать занятие', 'Find a lesson')}
+        title={t(<>Подобрать<br />занятие</>, <>Find<br />a lesson</>)}
       >
         <p className="max-w-xs text-sm text-mute">
           {t(

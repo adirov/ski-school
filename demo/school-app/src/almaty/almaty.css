@@ -1,0 +1,111 @@
+/* Лендинг AlmatyTravel: свои стили, классы ищем только в этой папке — так CSS легче */
+@import "tailwindcss" source(".");
+
+@theme {
+  --font-sans: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Цвета старого сайта: небо, синие ссылки, зелёные вкладки, оранжевое солнце */
+  --color-ink: #12303d;
+  --color-body: #40596a;
+  --color-mute: #647d8d;
+  --color-line: #d6e6ef;
+  --color-link: #006db9;
+  --color-leaf: #23893a;
+  --color-leaf-deep: #1a6d2d;
+  --color-sun: #f7a21b;
+
+  /* Акцент — зелёный старого сайта, один на все сезоны: сезон меняется в декорации, а не в интерфейсе */
+  --color-accent: #23893a;
+  --color-accent-soft: #e6f5e2;
+}
+
+/* Прорисовка маршрута на схеме: линия идёт от начала к концу */
+.route-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: route-draw 0.7s ease forwards;
+}
+
+@keyframes route-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background: #e6f5fd;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+
+/* Лента карточек листается вбок без видимой полосы прокрутки */
+.rail {
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Окно тура выезжает снизу */
+.tour-dialog[open] {
+  animation: dialog-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tour-dialog::backdrop {
+  animation: backdrop-in 0.3s ease;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Появление блоков при прокрутке */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal[data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .route-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

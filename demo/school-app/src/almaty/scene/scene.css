@@ -1,0 +1,97 @@
+/* Декорация за контентом: четыре нарисованные локации, которые сменяют друг друга по скроллу */
+.scn {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #dcebf2;
+}
+
+/* Небо отдельным слоем: цвета сезона меняются только у него */
+.scn-sky {
+  position: absolute;
+  inset: 0;
+  --scn-sky-top: #7fb8e6;
+  --scn-sky-bot: #dcebf2;
+  background: linear-gradient(180deg, var(--scn-sky-top) 0%, var(--scn-sky-bot) 62%);
+}
+
+/* Солнце — мягкое свечение без диска */
+.scn-sun {
+  --scn-sun: #fff1b8;
+  --scn-sun-y: 10;
+  position: absolute;
+  right: -8vw;
+  top: calc(var(--scn-sun-y) * 1vh - 24vw);
+  width: 48vw;
+  height: 48vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--scn-sun) 0%, transparent 62%);
+  opacity: 0.85;
+}
+
+/* Облака — размытые полосы, а не «барашки» */
+.scn-cloud {
+  position: absolute;
+  height: 28px;
+  border-radius: 999px;
+  background: #fff;
+  opacity: 0.5;
+  filter: blur(16px);
+  animation: scn-drift 90s linear infinite alternate;
+}
+
+@keyframes scn-drift {
+  to {
+    transform: translateX(90px);
+  }
+}
+
+/* Пейзаж прижат к низу экрана и всегда занимает всю ширину */
+.scn-land {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: max(44.45vw, 58vh);
+}
+
+.scn-l {
+  transform-box: view-box;
+  transform-origin: 50% 80%;
+  will-change: transform, opacity;
+}
+
+/* Снег зимой */
+.scn-bits {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.scn-bit {
+  position: absolute;
+  top: -20px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.8;
+  animation: scn-fall linear infinite;
+}
+
+@keyframes scn-fall {
+  to {
+    transform: translate3d(40px, 105vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scn-bits {
+    display: none;
+  }
+  .scn-cloud {
+    animation: none;
+  }
+}

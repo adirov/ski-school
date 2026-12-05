@@ -1,8 +1,7 @@
-# Design demos (GitHub Pages only)
+# Demos (GitHub Pages only)
 
-`demo/hybrid/` — one-page hybrid landing: the school's brand and real content (prices from `content/prices.json`, FAQ, photos, hero video, phone) combined with layout ideas from the hackathon entries (big headline with ski/snowboard switch, two format cards, 3-question picker, filterable programs, "ask the instructor", booking form with a live lesson pass).
+`demo/school-app/` — the school site on the hackathon-winner design (React + Vite, ported from the winner's repo): real prices from the school price list, real FAQ (`content/faq.json`), only the school's own photos and video, RU at `/hybrid/` and EN at `/hybrid/en/`. Booking form (ski/snowboard, resort, programme, date, people) opens WhatsApp with a prefilled message; equipment rule and "what to wear" checklist from the owner.
 
 - Published only on GitHub Pages: https://adirov.github.io/ski-school/hybrid/ (`noindex`). The hoster.kz build does not include it.
-- Uses the Pages build's own files via relative paths (`../images/<name>-<w>w.webp`, `../video/`, `../brand/`).
-- Prices and FAQ answers are copied into the page's script: if `content/prices.json` changes, update the `P` array too.
-- To change only the demo without rebuilding snow-school.kz, put `[demo-only]` in the commit (squash) message.
+- Build: `cd demo/school-app && npm ci && npm run build` (`BASE` env sets the base path, default `/ski-school/hybrid/`). The Pages job in `.github/workflows/deploy.yml` builds it and copies `dist` to `out/hybrid`.
+- Commits that only touch demos should include `[demo-only]` in the message so the snow-school.kz deploy job is skipped.

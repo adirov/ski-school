@@ -70,7 +70,12 @@ jobs:
           NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://snow-school.kz' }}
           NEXT_PUBLIC_ALLOW_INDEXING: "0"
       # Design demos for the client (Pages only, never on snow-school.kz): demo/<name>/ → /ski-school/<name>/
-      - run: cp -r demo/hybrid out/hybrid
+      - name: Build school demo on the hackathon design (demo/school-app → /ski-school/hybrid/)
+        working-directory: demo/school-app
+        run: npm ci && npm run build
+        env:
+          BASE: ${{ steps.pages.outputs.base_path }}/hybrid/
+      - run: rm -rf out/hybrid && cp -r demo/school-app/dist out/hybrid
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

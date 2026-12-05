@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Палитра: глубокий чёрный + жёлтый и голубой Fischer */
+  --color-ink: #000000;
+  --color-coal: #0b0b0d;
+  --color-line: #1f2024;
+  --color-snow: #f4f4f1;
+  --color-mute: #8a8e94;
+  --color-sun: #f1ed0e;
+  --color-ice: #2fb4ff;
+}
+
+/* Заголовки в духе Korua: жирный курсив капсом */
+@utility display {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+
+/* Подписи в духе Fischer: капс с разрядкой */
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+}
+
+/* Заглушка на месте фото, пока оно грузится */
+@utility skeleton {
+  background: linear-gradient(110deg, #0b0b0d 35%, #1a1b20 50%, #0b0b0d 65%);
+  background-size: 220% 100%;
+  animation: sheen 1.5s linear infinite;
+}
+
+@keyframes sheen {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: -110% 0;
+  }
+}
+
+/* ---------- Маскот: выглядывает из правого нижнего угла ---------- */
+
+/* Спрятан — за нижним краем окна. Сначала уходит тело, варежки отпускают край последними */
+.peeker-body {
+  transform: translateY(104%);
+  transition: transform 0.4s cubic-bezier(0.5, 0, 0.8, 0.4);
+}
+
+.peeker-hand {
+  transform: translateY(130%);
+  transition: transform 0.3s ease-in 0.3s;
+}
+
+/* Выглядывает: варежки цепляются за край сразу, тело выезжает следом с проскоком */
+.peeker[data-state='peek'] .peeker-hand,
+.peeker[data-state='cheer'] .peeker-hand {
+  transform: translateY(0);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.peeker[data-state='peek'] .peeker-body {
+  transform: translateY(0);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+/* Договорил: опускается, торчат только глаза и варежки */
+.peeker[data-state='low'] .peeker-hand {
+  transform: translateY(0);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.peeker[data-state='low'] .peeker-body {
+  transform: translateY(56%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 3D-модель после реплики не опускается: в простое должно быть видно, как она пьёт чай */
+.peeker[data-solid='true'][data-state='low'] .peeker-body {
+  transform: translateY(0);
+}
+
+/* Левая варежка отпускает край и показывает на подсказку */
+.peeker[data-state='peek'][data-talk='true'] .peeker-hand-l {
+  animation: peeker-point 2.6s ease-in-out 1s infinite;
+}
+
+/* Радуется: подпрыгивает, машет обеими варежками */
+.peeker[data-state='cheer'] .peeker-body {
+  transform-origin: 50% 100%;
+  animation: peeker-cheer 0.55s ease-in-out infinite alternate;
+}
+
+.peeker[data-state='cheer'] .peeker-hand {
+  animation: peeker-wave 0.45s ease-in-out infinite alternate;
+}
+
+.peeker[data-state='cheer'] .peeker-hand-r {
+  animation-delay: 0.2s;
+}
+
+/* Глаза: моргают, зрачки поглядывают на подсказку */
+.peeker-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: peeker-blink 3.6s infinite;
+}
+
+.peeker[data-talk='true'] .peeker-pupils {
+  animation: peeker-look 3.2s ease-in-out 0.6s infinite;
+}
+
+/* Рот: улыбка, а первые секунды реплики — открывается и закрывается */
+.peeker-open {
+  opacity: 0;
+}
+
+.peeker[data-talk='true'] .peeker-open {
+  animation: peeker-talk 0.34s steps(1) 0.8s 9;
+}
+
+.peeker[data-talk='true'] .peeker-smile {
+  animation: peeker-talk-smile 0.34s steps(1) 0.8s 9;
+}
+
+.peeker-bubble {
+  opacity: 0;
+  transform: translateY(8px) scale(0.92);
+  transform-origin: 100% 100%;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.peeker[data-talk='true'] .peeker-bubble {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s 0.7s,
+    transform 0.35s 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes peeker-point {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  18%,
+  62% {
+    transform: translate(-10px, -58px) rotate(-28deg);
+  }
+  30%,
+  50% {
+    transform: translate(-16px, -62px) rotate(-36deg);
+  }
+  80% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes peeker-cheer {
+  from {
+    transform: translateY(3%) rotate(-5deg);
+  }
+  to {
+    transform: translateY(-4%) rotate(5deg);
+  }
+}
+
+@keyframes peeker-wave {
+  from {
+    transform: translateY(-52px) rotate(-18deg);
+  }
+  to {
+    transform: translateY(-66px) rotate(18deg);
+  }
+}
+
+@keyframes peeker-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes peeker-look {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  55% {
+    transform: translateX(-4.5px);
+  }
+  70% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes peeker-talk {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes peeker-talk-smile {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink text-snow font-sans antialiased;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: #000;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sun);
+  outline-offset: 3px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skeleton,
+  .peeker-body,
+  .peeker-hand,
+  .peeker-eyes,
+  .peeker-pupils,
+  .peeker-open,
+  .peeker-smile {
+    animation: none !important;
+  }
+}

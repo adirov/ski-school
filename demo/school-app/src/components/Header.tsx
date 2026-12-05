@@ -7,16 +7,15 @@ import { LANG, OTHER_LANG_HREF, PHONE, t, waLink } from '@/i18n'
 import { cn } from '@/lib/utils'
 
 const NAV = [
-  { href: '#picker', label: t('Подбор', 'Finder') },
-  { href: '#programs', label: t('Цены', 'Prices') },
+  { href: '#programs', label: t('Занятия', 'Lessons') },
   { href: '#place', label: t('Курорты', 'Resorts') },
   { href: '#prepare', label: t('Как одеться', 'What to wear') },
   { href: '#faq', label: t('Вопросы', 'FAQ') },
 ]
 
 const MENU = [
-  { href: '#picker', label: t('Подбор', 'Finder') },
-  { href: '#programs', label: t('Программы и цены', 'Lessons & prices') },
+  { href: '#picker', label: t('Подобрать занятие', 'Find a lesson') },
+  { href: '#programs', label: t('Занятия и цены', 'Lessons and prices') },
   { href: '#coaches', label: t('Инструкторы', 'Instructors') },
   { href: '#place', label: t('Где катаем', 'Where we ride') },
   { href: '#prepare', label: t('Как одеться', 'What to wear') },
@@ -98,15 +97,11 @@ export function Logo() {
       className="flex shrink-0 items-center gap-2 sm:gap-2.5"
       aria-label={t('Almaty Snowboard School — в начало', 'Almaty Snowboard School — to the top')}
     >
-      <svg viewBox="0 0 64 40" className="h-7 w-11" aria-hidden>
-        <rect width="64" height="40" fill="var(--color-sun)" />
-        <path d="M6 35 20 15l2.8 4L28 6l6.6 11.5 3-3.8L58 35h-7L44 25.8 41.6 29 34 17l-3.8 7.8L26 19.6 14 35z" fill="#000" />
-      </svg>
-      <span className="font-display font-black uppercase italic leading-[0.95] tracking-tight">
-        <span className="eyebrow block not-italic text-mute">Almaty</span>
-        <span className="block text-[0.95rem] sm:text-lg">
-          Snow<span className="text-sun">board</span> School
-        </span>
+      <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" className="h-8 w-[3.2rem] rounded-sm ring-1 ring-line" />
+      <span className="font-display text-[0.8rem] font-extrabold uppercase leading-tight tracking-wide sm:text-sm">
+        Almaty
+        <br />
+        Snowboard School
       </span>
     </a>
   )

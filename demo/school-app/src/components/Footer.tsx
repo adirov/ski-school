@@ -60,9 +60,9 @@ export function Footer() {
 
       <p
         aria-hidden
-        className="display mt-10 select-none overflow-hidden whitespace-nowrap text-center text-[9vw] leading-[0.8] text-line"
+        className="display mt-10 select-none overflow-hidden whitespace-nowrap text-center text-[6.4vw] leading-[0.8] text-line"
       >
-        Snowboard School
+        Almaty Snowboard School
       </p>
     </footer>
   )

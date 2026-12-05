@@ -124,19 +124,8 @@ export function Programs({
     <section id="programs" className="relative px-4 py-20 lg:px-10 lg:py-32">
       <SectionHead
         index="02"
-        kicker={`${t('Программы и цены', 'Lessons & prices')} · ${DISCIPLINE[discipline].label}`}
-        title={t(
-          <>
-            <span className="text-sun">Группа</span> или
-            <br />
-            <span className="text-ice">один на один</span>
-          </>,
-          <>
-            <span className="text-sun">Group</span> or
-            <br />
-            <span className="text-ice">one to one</span>
-          </>,
-        )}
+        kicker={`${t('Занятия', 'Lessons')} · ${DISCIPLINE[discipline].label}`}
+        title={t(<>Занятия<br />и цены</>, <>Lessons<br />and prices</>)}
       >
         <div role="group" aria-label={t('Фильтр по формату', 'Filter by format')} className="flex flex-wrap gap-2">
           {FILTERS.map((x) => {

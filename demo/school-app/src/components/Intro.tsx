@@ -2,7 +2,7 @@ import { createScope, createTimeline, stagger, svg } from 'animejs'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { t } from '@/i18n'
 
-const WORDS = ['Snowboard', 'School']
+const WORDS = ['Almaty', 'Snowboard', 'School']
 
 /**
  * Заставка: на жёлтом рисуется логотип-след, выезжает название,
@@ -47,7 +47,7 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
               strokeLinejoin="round"
             />
           </svg>
-          <p className="display flex flex-wrap justify-center gap-x-[0.25em] text-[clamp(2rem,7vw,4.5rem)]">
+          <p className="display flex flex-wrap justify-center gap-x-[0.25em] text-[clamp(1.75rem,6vw,4rem)]">
             {WORDS.map((word) => (
               <span key={word} className="inline-block overflow-hidden px-[0.08em] pt-[0.08em]">
                 {[...word].map((ch, i) => (
@@ -58,7 +58,7 @@ export function Intro({ onReveal }: { onReveal: () => void }) {
               </span>
             ))}
           </p>
-          <p className="eyebrow intro-fade">Almaty · {t('лыжи и сноуборд с 2005 года', 'ski & snowboard since 2005')}</p>
+          <p className="eyebrow intro-fade">{t('Школа сноуборда и горных лыж в Алматы', 'Snowboard and ski school in Almaty')}</p>
         </div>
       </div>
     </div>

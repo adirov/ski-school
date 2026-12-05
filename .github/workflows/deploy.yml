@@ -69,13 +69,16 @@ jobs:
           # Preview copy: canonical and sitemap point to the real domain, indexing off.
           NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://snow-school.kz' }}
           NEXT_PUBLIC_ALLOW_INDEXING: "0"
-      # Design demos for the client (Pages only, never on snow-school.kz): demo/<name>/ → /ski-school/<name>/
-      - name: Build school demo on the hackathon design (demo/school-app → /ski-school/hybrid/)
-        working-directory: demo/school-app
-        run: npm ci && npm run build
+      # The hackathon-design demo now IS the site: old demo links /hybrid/ and /hybrid/en/ redirect to the preview home.
+      - name: Redirect old demo links (/hybrid/ → site home)
         env:
-          BASE: ${{ steps.pages.outputs.base_path }}/hybrid/
-      - run: rm -rf out/hybrid && cp -r demo/school-app/dist out/hybrid
+          BASE: ${{ steps.pages.outputs.base_path }}
+        run: |
+          for pair in "hybrid:ru" "hybrid/en:en"; do
+            dir="out/${pair%%:*}"; to="$BASE/${pair##*:}/"
+            mkdir -p "$dir"
+            printf '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=%s"><link rel="canonical" href="%s"><a href="%s">%s</a>\n' "$to" "$to" "$to" "$to" > "$dir/index.html"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

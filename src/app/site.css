@@ -1,0 +1,9 @@
+/* Порядок слоёв: стили старых страниц (legacy) слабее утилит Tailwind нового дизайна */
+@layer theme, base, legacy, components, utilities;
+@import "../school/index.css";
+@import "./globals.css" layer(legacy);
+
+/* Заставка один раз за визит и без неё при «меньше движения» (см. скрипт на главной) */
+[data-intro="skip"] .intro {
+  display: none;
+}

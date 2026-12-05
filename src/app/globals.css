@@ -4,21 +4,21 @@
 */
 :root {
   color-scheme: dark;
-  --bg: #0b0b0c;
-  --surface: #141516;      /* raised panels, cards */
-  --alt: #141516;          /* alternate section band */
-  --field: #1d1f21;        /* inputs, image placeholders */
+  --bg: #000000;
+  --surface: #0b0b0d;      /* raised panels, cards */
+  --alt: #0b0b0d;          /* alternate section band */
+  --field: #141418;        /* inputs, image placeholders */
   --ink: #f4f5f5;          /* main text */
   --ink-2: #d3d8da;        /* body copy on dark */
   --muted: #a3a9ac;        /* secondary text (contrast 8:1 on --bg) */
-  --line: #2b2e30;
-  --accent: #1fb8c3;       /* fills (with --on-accent text) and accent text */
-  --accent-ink: #4fd2db;   /* link text on dark */
-  --yellow: #f3c623;
+  --line: #1f2024;
+  --accent: #2fb4ff;       /* fills (with --on-accent text) and accent text */
+  --accent-ink: #6cc9ff;   /* link text on dark */
+  --yellow: #f1ed0e;
   --on-accent: #0b0b0c;
   --danger: #ff8a7a;
   --f-display: "Montserrat Variable", "Montserrat", "Montserrat Fallback", "Segoe UI", Arial, sans-serif;
-  --f-body: "Golos Text", "Golos Fallback", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-body: "Inter Variable", "Inter", "Segoe UI", Roboto, Arial, sans-serif;
   --wrap: 1240px;
   --gut: max(16px, env(safe-area-inset-left, 0px));
   --gut-r: max(16px, env(safe-area-inset-right, 0px));
@@ -32,20 +32,24 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; background: var(--bg); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-img { max-width: 100%; height: auto; display: block; }
-a { color: var(--accent-ink); text-underline-offset: 3px; }
-a:hover { color: var(--ink); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+/* Старые страницы (всё, кроме новой главной): свои размеры текста и стили тегов */
+:where(main:not(:has(> .home))) { display: block; padding-top: 64px; font-size: 17px; line-height: 1.6; }
+:where(main:not(:has(> .home))) img { max-width: 100%; height: auto; display: block; }
+:where(main:not(:has(> .home))) a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+:where(main:not(:has(> .home))) a:hover { color: var(--ink); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 main:focus { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-h1, h2, h3, .h3 { font-family: var(--f-display); font-weight: 800; line-height: 1.02; letter-spacing: -0.01em; margin: 0 0 0.5em; text-wrap: balance; color: var(--ink); }
-h1, h2 { text-transform: uppercase; }
-h1 { font-size: clamp(36px, 5.6vw, 72px); line-height: 0.98; }
-h2 { font-size: clamp(30px, 4.2vw, 54px); }
-h3, .h3 { font-size: clamp(19px, 1.8vw, 24px); font-weight: 700; line-height: 1.15; text-transform: none; }
-p { margin: 0 0 1em; }
+:where(main:not(:has(> .home))) :is(h1, h2, h3, .h3) { font-family: var(--f-display); font-weight: 800; line-height: 1.02; letter-spacing: -0.01em; margin: 0 0 0.5em; text-wrap: balance; color: var(--ink); }
+:where(main:not(:has(> .home))) :is(h1, h2) { text-transform: uppercase; font-style: italic; font-weight: 900; letter-spacing: -0.02em; }
+:where(main:not(:has(> .home))) h1 { font-size: clamp(36px, 5.6vw, 72px); line-height: 0.95; }
+:where(main:not(:has(> .home))) h2 { font-size: clamp(30px, 4.2vw, 54px); line-height: 0.95; }
+:where(main:not(:has(> .home))) :is(h3, .h3) { font-size: clamp(19px, 1.8vw, 24px); font-weight: 700; line-height: 1.15; text-transform: none; }
+:where(main:not(:has(> .home))) p { margin: 0 0 1em; }
+/* Tailwind preflight снимает маркеры и отступы списков: на старых страницах возвращаем как было в браузере */
+:where(main:not(:has(> .home))) :where(ul, ol) { list-style: revert; margin: revert; padding: revert; }
 .lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); max-width: 40em; }
 .label, .kicker { font: 600 12px/1.3 var(--f-display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
 .small { font-size: 14px; color: var(--muted); }
@@ -66,11 +70,11 @@ p { margin: 0 0 1em; }
 .stripe { height: 5px; background: linear-gradient(90deg, var(--accent) 0 62%, var(--yellow) 62% 100%); }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: var(--radius); border: 2px solid transparent; font: 700 14.5px/1.1 var(--f-display); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; border: 2px solid transparent; font: 700 14.5px/1.1 var(--f-display); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s; }
 .btn--accent { background: var(--accent); color: var(--on-accent); }
-.btn--accent:hover { background: #3fd0da; color: var(--on-accent); }
+.btn--accent:hover { background: #5cc6ff; color: var(--on-accent); }
 .btn--yellow, .btn--dark { background: var(--yellow); color: var(--on-accent); }
-.btn--yellow:hover, .btn--dark:hover { background: #ffd84a; color: var(--on-accent); }
+.btn--yellow:hover, .btn--dark:hover { background: #fffa4d; color: var(--on-accent); }
 .btn--ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
 .btn--ghost:hover { background: var(--ink); color: var(--bg); }
 .btn--wide { width: 100%; }

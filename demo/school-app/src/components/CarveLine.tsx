@@ -18,9 +18,23 @@ const STEPS = [760, 680, 840, 720]
  */
 const SOLID = 'article, img, form, table, [data-cover], .bg-coal, .bg-ink, .bg-snow'
 
+/** Точки линии с шагом по дуге: считаются формулой Безье, без медленного getPointAtLength. */
+interface Geometry {
+  d: string
+  xs: Float32Array
+  ys: Float32Array
+  lens: Float32Array
+  total: number
+}
+
+const SAMPLES = 48
+
 /** Строит «след карвинга»: плавные дуги от края к краю через всю высоту страницы. */
-function buildPath(w: number, h: number) {
+function buildPath(w: number, h: number): Geometry {
   let d = `M ${w * EDGES[0]} 0`
+  const xs: number[] = [w * EDGES[0]]
+  const ys: number[] = [0]
+  const lens: number[] = [0]
   let y = 0
   let i = 0
   while (y < h) {
@@ -28,12 +42,34 @@ function buildPath(w: number, h: number) {
     const x0 = w * EDGES[i % EDGES.length]
     const x1 = w * EDGES[(i + 1) % EDGES.length]
     const span = next - y
+    const c1y = y + span * 0.55
+    const c2y = y + span * 0.45
     // Касательные на концах вертикальны: дуги стыкуются без изломов, высота только растёт
-    d += ` C ${x0} ${y + span * 0.55}, ${x1} ${y + span * 0.45}, ${x1} ${next}`
+    d += ` C ${x0} ${c1y}, ${x1} ${c2y}, ${x1} ${next}`
+    for (let k = 1; k <= SAMPLES; k++) {
+      const t = k / SAMPLES
+      const u = 1 - t
+      const a = u * u * u
+      const b = 3 * u * u * t
+      const c = 3 * u * t * t
+      const e = t * t * t
+      const px = a * x0 + b * x0 + c * x1 + e * x1
+      const py = a * y + b * c1y + c * c2y + e * next
+      const last = xs.length - 1
+      lens.push(lens[last] + Math.hypot(px - xs[last], py - ys[last]))
+      xs.push(px)
+      ys.push(py)
+    }
     y = next
     i++
   }
-  return d
+  return {
+    d,
+    xs: Float32Array.from(xs),
+    ys: Float32Array.from(ys),
+    lens: Float32Array.from(lens),
+    total: lens[lens.length - 1],
+  }
 }
 
 /**
@@ -52,8 +88,6 @@ export function CarveLine() {
   /** Картинка 3D-модели: приходит, когда модель загрузилась. До этого — плоский рисунок. */
   const [sprite, setSprite] = useState('')
   const solid = sprite !== ''
-  /** Таблица «длина пути → высота», чтобы по высоте быстро находить, докуда рисовать. */
-  const table = useRef<{ ys: Float32Array; total: number } | null>(null)
   /** Где маскот сейчас и когда это проверяли в последний раз. */
   const place = useRef<LinePlace>('none')
   const checked = useRef(0)
@@ -63,9 +97,27 @@ export function CarveLine() {
   useEffect(() => {
     const host = svg.current?.parentElement
     if (!host) return
-    const ro = new ResizeObserver(() => setSize({ w: host.clientWidth, h: host.scrollHeight }))
+    // Линия есть только на десктопе. Высота страницы меняется при каждом фильтре и раскрытии:
+    // пересчитываем не чаще раза в 150 мс и только если размер правда поменялся
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    let timer = 0
+    const measure = () => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        if (!desktop.matches) return
+        const w = host.clientWidth
+        const h = host.scrollHeight
+        setSize((old) => (Math.abs(old.w - w) < 2 && Math.abs(old.h - h) < 2 ? old : { w, h }))
+      }, 150)
+    }
+    const ro = new ResizeObserver(measure)
     ro.observe(host)
-    return () => ro.disconnect()
+    desktop.addEventListener('change', measure)
+    return () => {
+      ro.disconnect()
+      desktop.removeEventListener('change', measure)
+      window.clearTimeout(timer)
+    }
   }, [])
 
   useEffect(() => {
@@ -74,17 +126,18 @@ export function CarveLine() {
     return () => window.removeEventListener(SPRITE_EVENT, onSprite)
   }, [])
 
-  const d = useMemo(() => (size.h > 0 ? buildPath(size.w, size.h) : ''), [size])
+  const geo = useMemo(() => (size.h > 0 ? buildPath(size.w, size.h) : null), [size])
+  const d = geo?.d ?? ''
 
   const update = (scroll: number) => {
     const path = trail.current
-    const lookup = table.current
+    const lookup = geo
     const frame = svg.current
     if (!path || !lookup || !frame) return
 
     // Кончик линии держится на высоте HOLD экрана; до начала скролла линии не видно
     const targetY = scroll < 8 ? 0 : scroll + window.innerHeight * HOLD
-    const { ys, total } = lookup
+    const { xs, ys, lens, total } = lookup
     let lo = 0
     let hi = ys.length - 1
     while (hi - lo > 1) {
@@ -92,8 +145,8 @@ export function CarveLine() {
       if (ys[mid] < targetY) lo = mid
       else hi = mid
     }
-    const part = (targetY - ys[lo]) / (ys[hi] - ys[lo] || 1)
-    const length = total * Math.min(1, Math.max(0, (lo + part) / (ys.length - 1)))
+    const part = Math.min(1, Math.max(0, (targetY - ys[lo]) / (ys[hi] - ys[lo] || 1)))
+    const length = targetY <= 0 ? 0 : lens[lo] + (lens[hi] - lens[lo]) * part
 
     path.style.strokeDasharray = `${length} ${total}`
     // Свежий след: последние 320 px ярче и толще остальной линии
@@ -101,10 +154,8 @@ export function CarveLine() {
     if (fresh.current) fresh.current.style.strokeDasharray = `0 ${length - tail} ${tail} ${total}`
 
     // Маскот на кончике: носками вперёд по ходу линии
-    const point = path.getPointAtLength(length)
-    const from = path.getPointAtLength(Math.max(0, length - 8))
-    const to = path.getPointAtLength(Math.min(total, length + 8))
-    const turn = (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI + 90
+    const point = { x: xs[lo] + (xs[hi] - xs[lo]) * part, y: ys[lo] + (ys[hi] - ys[lo]) * part }
+    const turn = (Math.atan2(ys[hi] - ys[lo], xs[hi] - xs[lo]) * 180) / Math.PI + 90
     if (rider.current) {
       rider.current.style.transform = `translate(${point.x}px, ${point.y}px) rotate(${turn}deg)`
     }
@@ -128,18 +179,12 @@ export function CarveLine() {
   }
 
   useLayoutEffect(() => {
-    const path = trail.current
-    if (!path || !d) return
-    const total = path.getTotalLength()
-    const steps = Math.max(64, Math.round(total / 10))
-    const ys = new Float32Array(steps + 1)
-    for (let i = 0; i <= steps; i++) ys[i] = path.getPointAtLength((total * i) / steps).y
-    table.current = { ys, total }
+    if (!trail.current || !geo) return
     checked.current = 0
     update(smooth.get())
     // update читает актуальную таблицу, пересчитанную в этом же эффекте
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [d])
+  }, [geo])
 
   useMotionValueEvent(smooth, 'change', update)
 

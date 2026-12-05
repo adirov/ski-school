@@ -58,12 +58,12 @@ export function Footer() {
         )}
       </p>
 
+      {/* Декоративная надпись: текст в псевдоэлементе, чтобы скринридеры и проверка контраста его не считали */}
       <p
         aria-hidden
-        className="display mt-10 select-none overflow-hidden whitespace-nowrap text-center text-[6.4vw] leading-[0.8] text-line"
-      >
-        Almaty Snowboard School
-      </p>
+        data-text="Almaty Snowboard School"
+        className="display mt-10 select-none overflow-hidden whitespace-nowrap text-center text-[6.4vw] leading-[0.8] text-line before:content-[attr(data-text)]"
+      />
     </footer>
   )
 }

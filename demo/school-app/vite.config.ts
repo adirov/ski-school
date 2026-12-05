@@ -2,11 +2,12 @@ import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { seo } from './seo-plugin'
 
 // Демо сайта школы на дизайне хакатона: GitHub Pages /ski-school/hybrid/ (RU) и /ski-school/hybrid/en/ (EN)
 export default defineConfig({
   base: process.env.BASE ?? '/ski-school/hybrid/',
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), seo()],
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, 'src') },
   },

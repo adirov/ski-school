@@ -7,6 +7,7 @@ import {
   FORMATS,
   PROGRAMS,
   RESORTS,
+  TIME_SLOTS,
   findProgram,
   priceText,
   type Discipline,
@@ -63,6 +64,7 @@ export function Booking({
   const [people, setPeople] = useState(2)
   const [resort, setResort] = useState<ResortId>('shymbulak')
   const [date, setDate] = useState('')
+  const [slot, setSlot] = useState('')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [comment, setComment] = useState('')
@@ -83,9 +85,10 @@ export function Booking({
   const errors = {
     date: !date ? t('Выберите дату занятия', 'Choose a lesson date') : date < TODAY ? t('Дата уже прошла', 'This date has passed') : '',
     name: name.trim().length < 2 ? t('Как к вам обращаться?', 'What is your name?') : '',
+    slot: program.slots && !slot ? t('Выберите время урока', 'Choose a lesson time') : '',
     gear: !gear ? t('Подтвердите, что будете в экипировке к началу урока', 'Please confirm you will be fully equipped on time') : '',
   }
-  const valid = !errors.date && !errors.name && !errors.gear
+  const valid = !errors.date && !errors.slot && !errors.name && !errors.gear
 
   const setFormat = (next: Format) => {
     const first = PROGRAMS[discipline].find((x) => x.format === next)
@@ -102,6 +105,7 @@ export function Booking({
     `${t('Курорт', 'Resort')}: ${resortName}`,
     `${t('Программа', 'Programme')}: ${program.name}, ${program.hours} (${priceText(program)}${perPerson && program.price !== null ? t(' с человека', ' per person') : ''})`,
     `${t('Дата', 'Date')}: ${prettyDate}`,
+    program.slots && slot ? `${t('Время', 'Time')}: ${slot}` : '',
     perPerson ? `${t('Человек', 'People')}: ${count}` : '',
     `${t('Имя', 'Name')}: ${name.trim()}`,
     phone.trim() ? `${t('Телефон', 'Phone')}: ${phone.trim()}` : '',
@@ -231,6 +235,39 @@ export function Booking({
                 })}
               </div>
             </div>
+
+            {program.slots && (
+              <div>
+                <p className="eyebrow mb-3 text-mute" id="slot-label">
+                  {t('Время урока', 'Lesson time')}
+                </p>
+                <div role="radiogroup" aria-labelledby="slot-label" className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                  {TIME_SLOTS.map((s) => {
+                    const active = s === slot
+                    return (
+                      <button
+                        key={s}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setSlot(s)}
+                        className={cn(
+                          'font-display border px-4 py-4 text-center text-base font-extrabold tabular-nums transition-colors duration-200',
+                          active ? cn(f.bg, f.border, 'text-ink') : 'border-line bg-coal text-snow/80 hover:border-snow/40',
+                        )}
+                      >
+                        {s}
+                      </button>
+                    )
+                  })}
+                </div>
+                {tried && errors.slot && (
+                  <span role="alert" className="mt-2 block text-sm text-sun">
+                    {errors.slot}
+                  </span>
+                )}
+              </div>
+            )}
 
             <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
               <Field label={t('Дата', 'Date')} error={tried ? errors.date : ''}>
@@ -403,6 +440,7 @@ export function Booking({
 
             <dl className="divide-y divide-ink/15 px-6 py-4 lg:px-8">
               <Row label={t('Дата', 'Date')}>{prettyDate}</Row>
+              {program.slots && <Row label={t('Время', 'Time')}>{slot || t('выберите время', 'choose a time')}</Row>}
               <Row label={t('Курорт', 'Resort')}>{resortName}</Row>
               <Row label={t('Длится', 'Length')}>{program.hours}</Row>
               <Row label={t('Состав', 'Group')}>

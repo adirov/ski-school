@@ -135,7 +135,12 @@ export interface Program {
   /** person — цена с человека, lesson — за занятие целиком. */
   unit: 'person' | 'lesson'
   photo: Photo
+  /** Двухчасовые дневные уроки идут по фиксированным окнам (TIME_SLOTS). */
+  slots?: boolean
 }
+
+/** Время двухчасовых уроков (от школы, 05.12.2026). */
+export const TIME_SLOTS = ['9:00–11:00', '11:00–13:00', '13:00–15:00', '15:00–17:00'] as const
 
 const ANY = t('любой уровень', 'any level')
 const H = (ru: string, en: string) => t(ru, en)
@@ -161,6 +166,7 @@ function programs(d: Discipline): Program[] {
       max: 5,
       price: 40000,
       unit: 'person',
+      slots: true,
       photo: ski ? PHOTOS.skiSlope : PHOTOS.family,
     },
     {
@@ -189,6 +195,7 @@ function programs(d: Discipline): Program[] {
       level: ANY,
       hours: H('2 часа', '2 hours'),
       price: 60000,
+      slots: true,
       photo: ski ? PHOTOS.portrait : PHOTOS.boardBacklit,
     },
     {

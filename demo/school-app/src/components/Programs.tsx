@@ -155,7 +155,13 @@ export function Programs({
           onScroll={onScroll}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="-mx-4 flex snap-x snap-mandatory gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+          className={cn(
+            '-mx-4 flex snap-x snap-mandatory gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden',
+            // Последняя карточка в неполном ряду растягивается на остаток ряда и становится широкой и низкой
+            'sm:max-lg:[&>article:last-child:nth-child(odd)]:col-span-2 sm:max-lg:[&>article:last-child:nth-child(odd)]:aspect-[5/2]',
+            'lg:[&>article:last-child:nth-child(3n+1)]:col-span-3 lg:[&>article:last-child:nth-child(3n+1)]:aspect-[3/1] xl:[&>article:last-child:nth-child(3n+1)]:aspect-[4/1]',
+            'lg:[&>article:last-child:nth-child(3n+2)]:col-span-2 lg:[&>article:last-child:nth-child(3n+2)]:aspect-[8/5] xl:[&>article:last-child:nth-child(3n+2)]:aspect-[2/1]',
+          )}
         >
           {list.map((program, i) => (
             <Card key={program.id} program={program} index={i} onBook={onBook} />

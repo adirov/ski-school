@@ -63,7 +63,12 @@ function Panel({
   return (
     <motion.button
       type="button"
-      onClick={() => onPick(format)}
+      onClick={() => {
+        // После клика страница уезжает к программам: курсор и подсветка панели не должны залипать
+        onHover(null)
+        onPoint(null)
+        onPick(format)
+      }}
       onHoverStart={() => {
         onHover(format)
         onPoint(format)

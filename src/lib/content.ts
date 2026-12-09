@@ -259,9 +259,14 @@ function loadArticles(locale: Locale): Article[] {
     });
 }
 
+/** Today in Almaty (UTC+5), YYYY-MM-DD. A published article with a future `published` date stays hidden
+ *  until that day: the Deploy workflow rebuilds the site every night, so it appears on its date by itself. */
+const TODAY_ALMATY = new Date(Date.now() + 5 * 3600 * 1000).toISOString().slice(0, 10);
+const isDue = (a: { published: string }) => a.published <= TODAY_ALMATY;
+
 export function getArticles(locale: Locale): Article[] {
   return loadArticles(locale)
-    .filter((a) => a.status === "published" || (a.status === "draft" && IS_PREVIEW))
+    .filter((a) => (a.status === "published" && isDue(a)) || (a.status === "draft" && IS_PREVIEW))
     .sort((a, b) => b.published.localeCompare(a.published));
 }
 export const getArticle = (slug: string, locale: Locale) => getArticles(locale).find((a) => a.slug === slug);

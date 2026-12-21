@@ -8,13 +8,30 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Every night at 00:07 Almaty time: if an article is dated today, rebuild so it goes live (see getArticles).
+  schedule:
+    - cron: "7 19 * * *"
 concurrency:
   group: deploy
   cancel-in-progress: true
 jobs:
+  # On the nightly run, build only when some article has today's date (Almaty) in `published:`.
+  due:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          TODAY=$(TZ=Asia/Almaty date +%F)
+          if grep -lE "^published: \"?$TODAY\"?\s*$" content/articles/*/*.md; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+
   domain:
+    needs: due
     # Commits marked [demo-only] change only the Pages demo (demo/), so snow-school.kz is not rebuilt or redeployed.
-    if: ${{ !contains(github.event.head_commit.message, '[demo-only]') }}
+    if: ${{ needs.due.outputs.run == 'true' && !contains(github.event.head_commit.message || '', '[demo-only]') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -51,6 +68,8 @@ jobs:
           curl -fsS -m 60 --retry 3 -X POST -H 'Content-Type: application/json' -d '{}' "$HOOK"
 
   pages-build:
+    needs: due
+    if: ${{ needs.due.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

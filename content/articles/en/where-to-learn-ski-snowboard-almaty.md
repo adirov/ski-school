@@ -1,5 +1,6 @@
 ---
 title: "Where to learn to ski and snowboard near Almaty: resorts for lessons"
+seoTitle: "Where to Learn to Ski and Snowboard near Almaty"
 description: "Shymbulak, Ak-Bulak, Oi-Karagai or Lesnaya Skazka: where to take ski or snowboard lessons with an instructor near Almaty, and what to know before you go."
 translationKey: where-to-learn
 category: travel

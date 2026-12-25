@@ -1,5 +1,6 @@
 ---
 title: "Private or group ski and snowboard lessons in Almaty: which to choose and prices"
+seoTitle: "Private or Group Ski Lessons in Almaty: Prices"
 description: "How private and group lessons differ, who each format suits, and what they cost at Almaty Snowboard School."
 translationKey: private-or-group
 category: beginners

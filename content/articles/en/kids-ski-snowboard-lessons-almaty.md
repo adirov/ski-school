@@ -1,5 +1,6 @@
 ---
 title: "Kids' ski and snowboard lessons in Almaty: from what age and how a lesson goes"
+seoTitle: "Kids' Ski and Snowboard Lessons in Almaty: From Age 5"
 description: "From age 5, 1.5 hours with an instructor, one-to-one or in a kids' group: how to get your child ready for a first ski or snowboard lesson."
 translationKey: kids-lessons
 category: beginners

@@ -1,5 +1,6 @@
 ---
 title: "New Year holidays in the Almaty mountains: planning ski and snowboard lessons"
+seoTitle: "New Year Ski and Snowboard Lessons in Almaty"
 description: "When to book, what time to choose and which format to take over the holidays: tips for families and groups of friends who want to learn."
 translationKey: new-year-holidays
 category: travel

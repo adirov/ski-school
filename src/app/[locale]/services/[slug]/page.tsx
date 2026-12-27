@@ -197,7 +197,7 @@ export default async function ServicePage({ params }: P) {
           <h2 id="req-h">{d.cta.request}</h2>
           <p>{d.tour.bookingNote}</p>
         </div>
-        <LeadBlock locale={locale} preselect={title} id="request-form" />
+        <LeadBlock locale={locale} preselect={title} id="request-form" slug={slug} />
       </section>
 
       <PartnerBlock locale={locale} compact />

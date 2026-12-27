@@ -203,7 +203,7 @@ export default async function TourPage({ params }: P) {
           <h2 id="req-h">{d.cta.requestAvailability}</h2>
           <p>{T.bookingNote}</p>
         </div>
-        <LeadBlock locale={locale} preselect={title} id="request-form" />
+        <LeadBlock locale={locale} preselect={title} id="request-form" slug={slug} />
       </section>
     </div>
   );

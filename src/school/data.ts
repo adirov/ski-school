@@ -1,4 +1,5 @@
-import { asset, locale, perLang, t } from './i18n'
+import { asset, getLang, locale, perLang, t } from './i18n'
+import priceList from '../../content/prices.json'
 
 export type Discipline = 'ski' | 'board'
 export type Format = 'group' | 'solo'
@@ -16,7 +17,16 @@ export interface Photo {
 /** Ширины, в которых лежат файлы. */
 export const SIZE = { hero: 1400, card: 800, coach: 800, place: 1400, texture: 800 } as const
 
-export const tenge = (n: number) => `${n.toLocaleString(locale())} ₸`
+/** Цена в валюте языка: тенге на русской версии, доллары на английской (прайс школы, content/prices.json). */
+export const money = (n: number) => (getLang() === 'en' ? `${n.toLocaleString(locale())} USD` : `${n.toLocaleString(locale())} ₸`)
+
+type PriceKey = 'group-2h' | 'private-1-5h' | 'private-2h' | 'half-day' | 'full-day' | 'night-2h'
+/** Цена урока из content/prices.json: price (тенге) для русской версии, usd для английской. */
+const priceOf = (key: PriceKey): number => {
+  const it = priceList.groups.flatMap((g) => g.items).find((i) => i.key === key)
+  if (!it) throw new Error(`content/prices.json: нет цены ${key}`)
+  return getLang() === 'en' && it.usd != null ? it.usd : it.price
+}
 
 const p = (id: string, ru: string, en: string, pos?: string): Photo => ({ id, alt: t(ru, en), pos })
 
@@ -145,7 +155,7 @@ export const TIME_SLOTS = ['9:00–11:00', '11:00–13:00', '13:00–15:00', '15
 const anyLevel = () => t('любой уровень', 'any level')
 const H = (ru: string, en: string) => t(ru, en)
 
-/** Реальный прайс школы (content/prices.json, 20.11.2026). Цены одинаковые для лыж и сноуборда. */
+/** Реальный прайс школы (content/prices.json). Цены одинаковые для лыж и сноуборда. */
 function programs(d: Discipline): Program[] {
   const ski = d === 'ski'
   const solo = { format: 'solo' as const, size: t('индивидуально', 'private'), min: 1, max: 1, unit: 'lesson' as const }
@@ -164,7 +174,7 @@ function programs(d: Discipline): Program[] {
       size: t('2–5 человек', '2–5 people'),
       min: 2,
       max: 5,
-      price: 40000,
+      price: priceOf('group-2h'),
       unit: 'person',
       slots: true,
       photo: ski ? PHOTOS.skiSlope : PHOTOS.family,
@@ -180,7 +190,7 @@ function programs(d: Discipline): Program[] {
       ),
       level: anyLevel(),
       hours: H('1,5 часа', '1.5 hours'),
-      price: 45000,
+      price: priceOf('private-1-5h'),
       photo: ski ? PHOTOS.skiCarve : PHOTOS.boardCarve,
     },
     {
@@ -194,7 +204,7 @@ function programs(d: Discipline): Program[] {
       ),
       level: anyLevel(),
       hours: H('2 часа', '2 hours'),
-      price: 60000,
+      price: priceOf('private-2h'),
       slots: true,
       photo: ski ? PHOTOS.portrait : PHOTOS.boardBacklit,
     },
@@ -209,7 +219,7 @@ function programs(d: Discipline): Program[] {
       ),
       level: anyLevel(),
       hours: H('3 часа', '3 hours'),
-      price: 120000,
+      price: priceOf('half-day'),
       photo: ski ? PHOTOS.skiNightFlag : PHOTOS.boardSlope,
     },
     {
@@ -223,7 +233,7 @@ function programs(d: Discipline): Program[] {
       ),
       level: anyLevel(),
       hours: H('6 часов', '6 hours'),
-      price: 240000,
+      price: priceOf('full-day'),
       photo: ski ? PHOTOS.skiCarve : PHOTOS.boardJump,
     },
     {
@@ -237,7 +247,7 @@ function programs(d: Discipline): Program[] {
       ),
       level: anyLevel(),
       hours: H('2 часа', '2 hours'),
-      price: 80000,
+      price: priceOf('night-2h'),
       photo: ski ? PHOTOS.skiNight : PHOTOS.boardPoster,
     },
     {
@@ -286,7 +296,7 @@ export const minPrice = (discipline: Discipline, format: Format) =>
       .map((x) => x.price as number),
   )
 
-export const priceText = (x: Program) => (x.price === null ? t('по запросу', 'on request') : tenge(x.price))
+export const priceText = (x: Program) => (x.price === null ? t('по запросу', 'on request') : money(x.price))
 
 /** Подбор: ребёнок — детское занятие; цена — группа; быстрый результат — индивидуально. */
 export function recommend(discipline: Discipline, who: Who, level: Level, goal: Goal): Program {

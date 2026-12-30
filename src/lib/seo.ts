@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LOCALES, X_DEFAULT_LOCALE, type Locale } from "@/i18n/config";
 import { INDEXABLE, SITE_URL } from "./env";
-import { site, img, getServices, t, prices, places, fmtPrice, hoursLabel, minPrice, maxPrice, type PriceGroup } from "./content";
+import { site, img, getServices, t, prices, places, fmtPrice, hoursLabel, minPrice, maxPrice, amount, priceCurrency, type PriceGroup } from "./content";
 
 export const abs = (p: string) => (p.startsWith("http") ? p : `${SITE_URL}${p}`);
 
@@ -64,13 +64,13 @@ const ORG_URL = `${SITE_URL}/ru/`;
 /** One entity everywhere: a local sports school. Sub-types of Organization, so Organization consumers still read it. */
 const ORG_TYPE = ["SportsActivityLocation", "LocalBusiness"];
 
-/** "40 000–240 000 ₸" / "40,000–240,000 KZT": lowest to highest published lesson price. */
+/** "45 000–250 000 ₸" / "85–550 USD": lowest to highest published lesson price. */
 function priceRange(locale: Locale) {
   if (!prices.groups.length) return undefined;
-  const lo = Math.min(...prices.groups.map(minPrice));
-  const hi = Math.max(...prices.groups.map(maxPrice));
+  const lo = Math.min(...prices.groups.map((g) => minPrice(g, locale)));
+  const hi = Math.max(...prices.groups.map((g) => maxPrice(g, locale)));
   const [a, b] = [fmtPrice(lo, locale), fmtPrice(hi, locale)];
-  return lo === hi ? a : `${a.replace(/\u00a0(₸|KZT)$/, "")}–${b}`;
+  return lo === hi ? a : `${a.replace(/\u00a0(₸|KZT|USD)$/, "")}–${b}`;
 }
 
 /** Almaty plus the resorts where lessons take place (only when the owner confirmed them: site.placesConfirmed). */
@@ -165,14 +165,14 @@ export function priceOffersLd(group: PriceGroup, locale: Locale) {
     const offer: Record<string, unknown> = {
       "@type": "Offer",
       name,
-      price: it.price,
-      priceCurrency: prices.currency,
+      price: amount(it, locale),
+      priceCurrency: priceCurrency(locale),
       url,
       availability: "https://schema.org/InStock",
       priceSpecification: {
         "@type": "UnitPriceSpecification",
-        price: it.price,
-        priceCurrency: prices.currency,
+        price: amount(it, locale),
+        priceCurrency: priceCurrency(locale),
         unitText: P[it.unit],
         ...(it.unit === "person" ? { referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: P.person } } : {}),
         validFrom: prices.updated,

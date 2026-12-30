@@ -172,7 +172,7 @@ const TourSchema = z.object({
   season: Pending(LText),
   /** "request": no live calendar, visitors request availability. Only set "live" with a connected booking system. */
   availability: z.enum(["request", "live"]).default("request"),
-  price: z.preprocess((v) => v ?? {}, z.object({ amount: z.number().nullable().default(null), currency: z.string().default("KZT"), unit: z.enum(["person", "group"]).nullable().default(null), todo: z.string().optional() })),
+  price: z.preprocess((v) => v ?? {}, z.object({ amount: z.number().nullable().default(null), currency: z.string().default("KZT"), /** Price in USD for the English site. */ usd: z.number().optional(), unit: z.enum(["person", "group"]).nullable().default(null), todo: z.string().optional() })),
   included: Pending(LList),
   notIncluded: Pending(LList),
   meetingPoint: Pending(LText),
@@ -297,7 +297,10 @@ const PriceItem = z.object({
   /** any: every day · weekday: Mon–Fri · weekend: Sat–Sun */
   days: z.enum(["any", "weekday", "weekend"]),
   hours: z.number(),
+  /** Price in tenge (KZT): the Russian site. */
   price: z.number(),
+  /** Price in US dollars: the English site (school's EN price list). Without it the English site shows tenge. */
+  usd: z.number().optional(),
   /** lesson: price for the lesson · person: price per person */
   unit: z.enum(["lesson", "person"]),
 });
@@ -306,6 +309,16 @@ const PricesSchema = z.object({
   currency: z.string(),
   groups: z.array(z.object({ key: z.string(), service: z.string().optional(), title: LText, note: LText.optional(), items: z.array(PriceItem) })),
   notIncluded: LText,
+  /** Lesson passes (абонементы), tenge only: the owner gave no dollar prices, so the English site does not show them. */
+  packages: z
+    .object({
+      title: LText,
+      note: LText.optional(),
+      items: z.array(z.object({ key: z.string(), lessons: z.number(), price: z.number(), oldPrice: z.number().optional() })),
+    })
+    .optional(),
+  /** How a booking is confirmed and paid (owner's words). */
+  payment: LText.optional(),
 });
 export type PriceItem = z.infer<typeof PriceItem>;
 export type PriceGroup = z.infer<typeof PricesSchema>["groups"][number];
@@ -316,13 +329,20 @@ export const priceGroupFor = (service: string) => {
   const key = allServices.find((s) => s.slug === service)?.priceGroup;
   return prices.groups.find((g) => (key ? g.key === key : g.service === service));
 };
-/** "65 000 ₸" (ru) / "65,000 KZT" (en), with non-breaking spaces so a price never wraps. */
-export const fmtPrice = (n: number, locale: Locale) =>
-  locale === "ru" ? `${new Intl.NumberFormat("ru-RU").format(n).replace(/[\u00a0\u202f ]/g, "\u00a0")}\u00a0₸` : `${new Intl.NumberFormat("en-US").format(n)}\u00a0KZT`;
+/** Currency the site shows in this language: tenge on the Russian site, dollars on the English one (when every price has one). */
+export const priceCurrency = (locale: Locale): "KZT" | "USD" =>
+  locale !== "ru" && prices.groups.every((g) => g.items.every((i) => i.usd != null)) ? "USD" : "KZT";
+/** The item's price in the currency of this language (see priceCurrency). */
+export const amount = (it: PriceItem, locale: Locale) => (priceCurrency(locale) === "USD" ? (it.usd as number) : it.price);
+/** "65 000 ₸" (ru) / "150 USD" (en), with non-breaking spaces so a price never wraps. Pass a number already in the language's currency (amount()). */
+export const fmtPrice = (n: number, locale: Locale, currency: "KZT" | "USD" = priceCurrency(locale)) =>
+  locale === "ru"
+    ? `${new Intl.NumberFormat("ru-RU").format(n).replace(/[\u00a0\u202f ]/g, "\u00a0")}\u00a0${currency === "KZT" ? "₸" : "$"}`
+    : `${new Intl.NumberFormat("en-US").format(n)}\u00a0${currency}`;
 /** Lowest price in a group, for "from …" labels. */
-export const minPrice = (g: PriceGroup) => Math.min(...g.items.map((i) => i.price));
+export const minPrice = (g: PriceGroup, locale: Locale) => Math.min(...g.items.map((i) => amount(i, locale)));
 /** Highest price in a group. */
-export const maxPrice = (g: PriceGroup) => Math.max(...g.items.map((i) => i.price));
+export const maxPrice = (g: PriceGroup, locale: Locale) => Math.max(...g.items.map((i) => amount(i, locale)));
 
 /** "2 часа" / "2 hours", with Russian plural forms. */
 export const hoursLabel = (h: number, locale: Locale) => {
@@ -342,7 +362,7 @@ export function priceLabel(g: PriceGroup, locale: Locale) {
   if (g.items.length === 1) {
     const it = g.items[0];
     const unit = it.unit === "person" ? (ru ? "с человека" : "per person") : ru ? `за ${hoursLabel(it.hours, locale)}` : `for ${hoursLabel(it.hours, locale)}`;
-    return `${fmtPrice(it.price, locale)} ${unit}`;
+    return `${fmtPrice(amount(it, locale), locale)} ${unit}`;
   }
-  return `${ru ? "от" : "from"} ${fmtPrice(minPrice(g), locale)}`;
+  return `${ru ? "от" : "from"} ${fmtPrice(minPrice(g, locale), locale)}`;
 }

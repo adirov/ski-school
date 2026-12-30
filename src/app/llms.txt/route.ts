@@ -11,6 +11,7 @@ export const dynamic = "force-static";
 export async function GET() {
   const c = site.contacts;
   const en = (n: number) => `${new Intl.NumberFormat("en-US").format(n)} KZT`;
+  const usd = (n: number) => `${new Intl.NumberFormat("en-US").format(n)} USD`;
   const lines: string[] = [`# ${site.brand.name}`, "", `> ${site.brand.shortDescription.en}`, "", site.brand.shortDescription.ru, ""];
   // Canonical identity first: assistants confuse the school with the partner travel agency.
   lines.push(
@@ -38,12 +39,18 @@ export async function GET() {
   if (factVisible(c.phone) && c.phone.confirmed) contact.push(`- Booking: phone/WhatsApp ${c.phone.display}; available dates are confirmed in reply.`);
   contact.push(`- Prices: ${SITE_URL}/en/prices/ (RU: ${SITE_URL}/ru/prices/)`);
   lines.push("## Contacts", ...contact, "");
-  lines.push(`## Prices (KZT, updated ${prices.updated})`);
+  lines.push(`## Prices (KZT on the Russian site, USD on the English site; updated ${prices.updated})`);
   for (const g of prices.groups) {
     lines.push(`### ${g.title.en}${g.note?.en ? ` (${g.note.en})` : ""}`);
-    for (const it of g.items) lines.push(`- ${it.name.en}${it.days === "weekday" ? ", weekdays Mon-Fri" : it.days === "weekend" ? ", weekends Sat-Sun" : ""}, ${hoursLabel(it.hours, "en")}: ${en(it.price)} ${it.unit === "person" ? "per person" : "per lesson"}`);
+    for (const it of g.items) lines.push(`- ${it.name.en}${it.days === "weekday" ? ", weekdays Mon-Fri" : it.days === "weekend" ? ", weekends Sat-Sun" : ""}, ${hoursLabel(it.hours, "en")}: ${en(it.price)}${it.usd != null ? ` / ${usd(it.usd)}` : ""} ${it.unit === "person" ? "per person" : "per lesson"}`);
   }
-  lines.push(`- ${prices.notIncluded.en}`, "");
+  if (prices.packages) {
+    lines.push(`### ${prices.packages.title.en} (KZT only)`);
+    for (const p of prices.packages.items) lines.push(`- ${p.lessons} lessons: ${en(p.price)}${p.oldPrice ? ` (instead of ${en(p.oldPrice)})` : ""}`);
+  }
+  lines.push(`- ${prices.notIncluded.en}`);
+  if (prices.payment) lines.push(`- ${prices.payment.en}`);
+  lines.push("");
   for (const locale of publishedLocales) {
     const label = locale === "ru" ? "Русский" : "English";
     lines.push(`## Services (${label})`);

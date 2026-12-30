@@ -103,7 +103,7 @@ export function Picker({ discipline, onBook }: { discipline: Discipline; onBook:
         <p className="max-w-xs text-sm text-mute">
           {t(
             'Ответь на три вопроса: покажем формат, программу и цену в тенге.',
-            'Answer three questions and we will show the format, lesson and price in tenge.',
+            'Answer three questions and we will show the format, lesson and price.',
           )}
         </p>
       </SectionHead>

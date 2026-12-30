@@ -4,7 +4,7 @@ import { animate, createAnimatable, createScope, stagger } from 'animejs'
 import { ArrowUpRight } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { DISCIPLINE, FORMAT, FORMATS, PHOTOS, SIZE, img, minPrice, tenge, type Discipline, type Format } from '@/school/data'
+import { DISCIPLINE, FORMAT, FORMATS, PHOTOS, SIZE, img, minPrice, money, type Discipline, type Format } from '@/school/data'
 import { locale, t, perLang } from '@/school/i18n'
 import { cn } from '@/school/lib/utils'
 import { Price } from './Price'
@@ -85,7 +85,7 @@ function Panel({
       transition={{ type: 'spring', stiffness: 220, damping: 30 }}
       style={{ flexBasis: 0 }}
       className="group @container relative min-h-44 cursor-pointer overflow-hidden bg-coal text-left md:min-h-[320px] [@media(hover:hover)_and_(pointer:fine)]:cursor-none"
-      aria-label={`${f.label} ${t('от', 'from')} ${tenge(minPrice(discipline, format))}`}
+      aria-label={`${f.label} ${t('от', 'from')} ${money(minPrice(discipline, format))}`}
     >
       <div className="hero-panel absolute inset-0">
         <AnimatePresence initial={false}>

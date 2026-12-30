@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
-import { factVisible, fmtPrice, getPriceGroups, hoursLabel, places, site, t } from "@/lib/content";
+import { amount, factVisible, fmtPrice, getPriceGroups, hoursLabel, places, site, t } from "@/lib/content";
 import { STATIC_EXPORT } from "@/lib/env";
 import { deliveryConfigured, isDryRun } from "@/lib/lead-server";
 import { offerOptions } from "@/lib/offers";
@@ -19,7 +19,7 @@ function lessonOptions(locale: Locale, d: ReturnType<typeof getDict>) {
   const priced = getPriceGroups(locale).flatMap((g) =>
     g.items.map((i) => ({
       value: i.key,
-      label: `${t(i.name, locale)} · ${hoursLabel(i.hours, locale)} · ${fmtPrice(i.price, locale)}${i.unit === "person" ? ` ${d.form.perPerson}` : ""}`,
+      label: `${t(i.name, locale)} · ${hoursLabel(i.hours, locale)} · ${fmtPrice(amount(i, locale), locale)}${i.unit === "person" ? ` ${d.form.perPerson}` : ""}`,
     })),
   );
   return [...priced, { value: "kids", label: d.form.lessonKids }, { value: "offpiste", label: d.form.lessonOffpiste }];

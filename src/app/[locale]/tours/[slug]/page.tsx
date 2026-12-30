@@ -58,7 +58,10 @@ function tourLd(x: Tour, locale: Locale) {
     provider: { "@id": abs("/#organization") },
   };
   // Price only when confirmed and visible on the page. No availability claims without a booking system.
-  if (x.price.amount != null && x.price.unit) ld.offers = { "@type": "Offer", price: x.price.amount, priceCurrency: x.price.currency, url: abs(`/${locale}/tours/${x.slug}/`) };
+  if (x.price.amount != null && x.price.unit) {
+    const usd = locale !== "ru" && x.price.usd != null;
+    ld.offers = { "@type": "Offer", price: usd ? x.price.usd : x.price.amount, priceCurrency: usd ? "USD" : x.price.currency, url: abs(`/${locale}/tours/${x.slug}/`) };
+  }
   return ld;
 }
 
@@ -72,7 +75,7 @@ export default async function TourPage({ params }: P) {
   const title = t(x.title, locale)!;
   const price =
     x.price.amount != null && x.price.unit
-      ? `${new Intl.NumberFormat(locale === "ru" ? "ru-RU" : "en-US").format(x.price.amount)} ${x.price.currency} ${x.price.unit === "person" ? T.perPerson : T.perGroup}`
+      ? `${new Intl.NumberFormat(locale === "ru" ? "ru-RU" : "en-US").format(locale !== "ru" && x.price.usd != null ? x.price.usd : x.price.amount)} ${locale !== "ru" && x.price.usd != null ? "USD" : x.price.currency} ${x.price.unit === "person" ? T.perPerson : T.perGroup}`
       : null;
   const group = x.groupSize.min || x.groupSize.max ? `${x.groupSize.min ?? 1}–${x.groupSize.max ?? "?"}` : null;
   const related = x.relatedArticles.map((s) => getArticle(s, locale)).filter(Boolean);

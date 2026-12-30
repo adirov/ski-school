@@ -10,7 +10,7 @@ reviewer: null
 published: "2026-12-21"
 updated: "2026-12-21"
 cover: "/images/family-snowboard-day.jpg"
-answer: "The resorts near Almaty are busy over the New Year holidays, so book lessons in advance and choose the morning. Families and groups of friends can take a group lesson for 2 to 5 people (40,000 KZT per person for 2 hours); beginners who want to learn faster can book a private lesson or a half day with an instructor. The ski pass and rental are paid separately."
+answer: "The resorts near Almaty are busy over the New Year holidays, so book lessons in advance and choose the morning. Families and groups of friends can take a group lesson for 2 to 5 people (85 USD per person for 2 hours); beginners who want to learn faster can book a private lesson or a half day with an instructor. The ski pass and rental are paid separately."
 relatedServices: [group-courses, private-lessons, kids-training]
 relatedTours: [shymbulak-snowboard-lessons]
 relatedArticles: [where-to-learn-ski-snowboard-almaty, what-to-bring-to-the-mountains-almaty]
@@ -28,13 +28,13 @@ Over the holidays fewer instructors are free. Message us a few days ahead with y
 
 ## Choose the morning
 
-In the morning the slopes are usually quieter and the snow is better. That makes it easier for a beginner: the learning slope is calmer and the instructor gets more done. If you have no time during the day, ask about an evening lesson (night skiing, 2 hours, 80,000 KZT).
+In the morning the slopes are usually quieter and the snow is better. That makes it easier for a beginner: the learning slope is calmer and the instructor gets more done. If you have no time during the day, ask about an evening lesson (night skiing, 2 hours, 180 USD).
 
 ## Which format to choose
 
-- **A family or a group of friends.** A group lesson for 2 to 5 people: 2 hours, 40,000 KZT per person. The instructor picks drills for the group's level.
+- **A family or a group of friends.** A group lesson for 2 to 5 people: 2 hours, 85 USD per person. The instructor picks drills for the group's level.
 - **Children from age 5.** A 1.5-hour kids' session, one-to-one or in a kids' group. Price on request.
-- **You want to learn faster.** A private lesson (45,000 KZT for 1.5 hours, 60,000 KZT for 2 hours) or a half day with an instructor (3 hours, 120,000 KZT).
+- **You want to learn faster.** A private lesson (100 USD for 1.5 hours, 150 USD for 2 hours) or a half day with an instructor (3 hours, 300 USD).
 
 ## Get ready for the lesson
 

@@ -1,11 +1,11 @@
 ---
 title: "Public offer: booking and cancellation terms"
-description: "Public offer of Almaty Snowboard School: how to book and pay for a snowboard lesson (30% prepayment), cancellation and refunds, weather and safety, provider details."
+description: "Public offer of Almaty Snowboard School: how to book and pay for a snowboard lesson (full payment by card via a link), cancellation and refunds, weather and safety, provider details."
 ---
 
 This document is an official proposal (public offer) from IE "KAZAKHSTAN TRAVEL AGENCY", under which Almaty Snowboard School operates (hereinafter — the "Provider"), to any individual or legal entity (hereinafter — the "Customer") that accepts this offer under the conditions below.
 
-In accordance with Article 395 of the Civil Code of the Republic of Kazakhstan, acceptance of this offer is the Customer making a partial or full prepayment via an individual link (invoice) that the Provider sends to the Customer by e-mail or messenger.
+In accordance with Article 395 of the Civil Code of the Republic of Kazakhstan, acceptance of this offer is the Customer paying in full via an individual link (invoice) that the Provider sends to the Customer by e-mail or messenger.
 
 ## 1. Subject of the agreement
 
@@ -15,13 +15,13 @@ In accordance with Article 395 of the Civil Code of the Republic of Kazakhstan, 
 
 ## 2. Booking and payment
 
-2.1. A request by phone, WhatsApp or through the website is an enquiry. Lesson prices are listed on the Prices page (/en/prices/) and depend on the format, length and day of the week; the ski pass is not included. The date, time, resort, meeting point and format are agreed with the Customer before confirmation.
+2.1. A request by phone, WhatsApp or through the website is an enquiry. Lesson prices are listed on the Prices page (/en/prices/) and depend on the format and length; the ski pass is not included. The date, time, resort, meeting point and format are agreed with the Customer before confirmation.
 
 2.2. After agreement, the Provider generates a personal payment link (electronic invoice) via the TipTop Pay payment system and sends it to the Customer.
 
-2.3. To confirm the booking and secure the instructor's time, the Customer makes a 30% prepayment via the link within 3 banking days of receiving it.
+2.3. We confirm the booking once the lesson has been paid for in full. The Customer pays the full price by bank card via the link within 3 banking days of receiving it.
 
-2.4. The remaining 70% is paid in cash on the day of the lesson before it starts.
+2.4. Until the lesson is paid for in full, the instructor's time is not reserved.
 
 2.5. Non-cash payments are accepted in tenge (KZT). International guests pay the invoice with Visa/Mastercard in their own currency, converted at their bank's rate.
 
@@ -33,11 +33,11 @@ In accordance with Article 395 of the Civil Code of the Republic of Kazakhstan, 
 
 ## 4. Cancellation and refunds
 
-4.1. If the Customer cancels, the prepayment is refunded minus the Provider's actual expenses that cannot be cancelled.
+4.1. If the Customer cancels, the payment is refunded minus the Provider's actual expenses that cannot be cancelled.
 
-4.2. If the Customer cancels less than 7 days before the lesson, the non-cash prepayment is retained by the Provider as a penalty for the instructor booking.
+4.2. If the Customer cancels less than 7 days before the lesson, 30% of the lesson price is retained by the Provider as a penalty for the instructor booking, and the rest is refunded.
 
-4.3. Prepayments are refunded only to the card used for the payment via TipTop Pay, within 5–10 banking days. No refund applies to the cash portion if it has not yet been paid.
+4.3. Refunds go only to the card used for the payment via TipTop Pay, within 5–10 banking days.
 
 ## 5. Weather, safety and force majeure
 

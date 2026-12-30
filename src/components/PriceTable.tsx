@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
-import { fmtPrice, hoursLabel, t, type PriceGroup } from "@/lib/content";
+import { amount, fmtPrice, hoursLabel, t, type PriceGroup } from "@/lib/content";
 
 export { hoursLabel };
 
@@ -43,7 +43,7 @@ export function PriceTable({ group, locale, headingLevel = 2, title }: { group: 
                 </th>
                 <td className="price__dur">{hoursLabel(it.hours, locale)}</td>
                 <td className="price__sum">
-                  <b>{fmtPrice(it.price, locale)}</b> <span>{P.unit[it.unit]}</span>
+                  <b>{fmtPrice(amount(it, locale), locale)}</b> <span>{P.unit[it.unit]}</span>
                 </td>
               </tr>
             ))}

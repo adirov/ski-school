@@ -357,6 +357,11 @@ collections:
       - USD
       - EUR
       - RUB
+    - name: usd
+      label: Цена в долларах (английская версия)
+      widget: number
+      required: false
+      value_type: int
     - name: unit
       label: За кого
       widget: select
@@ -1232,6 +1237,7 @@ collections:
           - {label: Выходные (сб–вс), value: weekend}
         - {name: hours, label: Часов, widget: number, value_type: float, min: 0.5}
         - {name: price, label: Цена в тенге, widget: number, value_type: int, min: 0}
+        - {name: usd, label: 'Цена в долларах (английская версия)', widget: number, value_type: int, min: 0, required: false}
         - name: unit
           label: За что
           widget: select
@@ -1241,6 +1247,40 @@ collections:
     - name: notIncluded
       label: Что не входит в стоимость
       widget: object
+      fields:
+      - {name: ru, label: Русский, widget: text}
+      - {name: en, label: English, widget: text, required: false}
+    - name: packages
+      label: Абонементы (только русская версия)
+      widget: object
+      required: false
+      fields:
+      - name: title
+        label: Название
+        widget: object
+        fields:
+        - {name: ru, label: Русский, widget: string}
+        - {name: en, label: English, widget: string, required: false}
+      - name: note
+        label: Примечание
+        widget: object
+        required: false
+        fields:
+        - {name: ru, label: Русский, widget: string}
+        - {name: en, label: English, widget: string, required: false}
+      - name: items
+        label: Абонементы
+        widget: list
+        summary: '{{fields.lessons}} занятий · {{fields.price}} ₸'
+        fields:
+        - {name: key, label: 'Ключ (латиницей, без пробелов)', widget: string, pattern: ['^[a-z0-9-]+$', 'Только a-z, 0-9 и дефис']}
+        - {name: lessons, label: Занятий, widget: number, value_type: int, min: 1}
+        - {name: price, label: Цена в тенге, widget: number, value_type: int, min: 0}
+        - {name: oldPrice, label: 'Цена без скидки (зачёркнутая)', widget: number, value_type: int, min: 0, required: false}
+    - name: payment
+      label: Бронь и оплата
+      widget: object
+      required: false
       fields:
       - {name: ru, label: Русский, widget: text}
       - {name: en, label: English, widget: text, required: false}

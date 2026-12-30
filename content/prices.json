@@ -1,6 +1,6 @@
 {
-  "_readme": "Цены школы. Источник: прайс владельца (официальный прайс-лист школы, прислан Эмилем 20.11.2026). Цены в тенге. Меняйте здесь: страница /prices/, блоки на главной и страницах услуг, JSON-LD и llms.txt обновятся сами.",
-  "updated": "2026-11-20",
+  "_readme": "Цены школы. Источник: прайс-лист школы от Артура (WhatsApp 30.12.2026). price — тенге (русская версия), usd — доллары (английская версия). Меняйте здесь: страница /prices/, блоки на главной и страницах услуг, JSON-LD и llms.txt обновятся сами.",
+  "updated": "2026-12-30",
   "currency": "KZT",
   "groups": [
     {
@@ -15,11 +15,11 @@
         "en": "The instructor works with you alone: personalised instruction for each student. For beginner and advanced skiers and snowboarders."
       },
       "items": [
-        { "key": "private-1-5h", "name": { "ru": "Индивидуальный урок", "en": "Private lesson" }, "days": "any", "hours": 1.5, "price": 45000, "unit": "lesson" },
-        { "key": "private-2h", "name": { "ru": "Индивидуальный урок", "en": "Private lesson" }, "days": "any", "hours": 2, "price": 60000, "unit": "lesson" },
-        { "key": "half-day", "name": { "ru": "Полдня", "en": "Half day" }, "days": "any", "hours": 3, "price": 120000, "unit": "lesson" },
-        { "key": "full-day", "name": { "ru": "Полный день", "en": "Full day" }, "days": "any", "hours": 6, "price": 240000, "unit": "lesson" },
-        { "key": "night-2h", "name": { "ru": "Ночное катание", "en": "Night skiing lesson" }, "days": "any", "hours": 2, "price": 80000, "unit": "lesson" }
+        { "key": "private-1-5h", "name": { "ru": "Индивидуальный урок", "en": "Private lesson" }, "days": "any", "hours": 1.5, "price": 50000, "usd": 100, "unit": "lesson" },
+        { "key": "private-2h", "name": { "ru": "Индивидуальный урок", "en": "Private lesson" }, "days": "any", "hours": 2, "price": 80000, "usd": 150, "unit": "lesson" },
+        { "key": "half-day", "name": { "ru": "Полдня", "en": "Half day" }, "days": "any", "hours": 3, "price": 150000, "usd": 300, "unit": "lesson" },
+        { "key": "full-day", "name": { "ru": "Полный день", "en": "Full day" }, "days": "any", "hours": 6, "price": 250000, "usd": 550, "unit": "lesson" },
+        { "key": "night-2h", "name": { "ru": "Ночное катание", "en": "Night skiing lesson" }, "days": "any", "hours": 2, "price": 85000, "usd": 180, "unit": "lesson" }
       ]
     },
     {
@@ -34,12 +34,30 @@
         "en": "Groups of 2 to 5 people."
       },
       "items": [
-        { "key": "group-2h", "name": { "ru": "Групповой урок", "en": "Group lesson" }, "days": "any", "hours": 2, "price": 40000, "unit": "person" }
+        { "key": "group-2h", "name": { "ru": "Групповой урок", "en": "Group lesson" }, "days": "any", "hours": 2, "price": 45000, "usd": 85, "unit": "person" }
       ]
     }
   ],
   "notIncluded": {
     "ru": "Подъёмники (ски-пасс) и прокат оборудования оплачиваются отдельно: ски-пасс гость покупает сам в кассе курорта, подобрать снаряжение в прокате поможет инструктор.",
     "en": "Ski passes (lift tickets) and equipment rental are charged separately: guests buy the ski pass themselves at the resort ticket office, and the instructor helps you choose rental gear."
+  },
+  "packages": {
+    "title": {
+      "ru": "Абонементы на обучение",
+      "en": "Lesson passes"
+    },
+    "note": {
+      "ru": "Пакет занятий со скидкой.",
+      "en": "A discounted set of lessons."
+    },
+    "items": [
+      { "key": "pass-5", "lessons": 5, "price": 550000, "oldPrice": 600000 },
+      { "key": "pass-10", "lessons": 10, "price": 1000000, "oldPrice": 1200000 }
+    ]
+  },
+  "payment": {
+    "ru": "Бронь подтверждается после полной оплаты урока. Оплата банковской картой по ссылке, которую мы присылаем.",
+    "en": "We confirm the booking once the lesson has been paid for in full. Payment is made by bank card via the link we send you."
   }
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
-import { getPriceGroups, getService, getServices, priceGroupFor, prices, t } from "@/lib/content";
+import { fmtPrice, getPriceGroups, getService, getServices, priceGroupFor, prices, t } from "@/lib/content";
 import { abs, areaServedLd, buildMetadata, orgId, orgRef, priceOffersLd } from "@/lib/seo";
 import { availableLocales } from "@/lib/routes";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -68,10 +68,53 @@ export default async function PricesPage({ params }: P) {
       {groups.map((g) => (
         <PriceTable key={g.key} group={g} locale={locale} />
       ))}
+      {/* Passes have tenge prices only (no dollar prices from the owner), so only the Russian site shows them. */}
+      {locale === "ru" && prices.packages && (
+        <section className="price" aria-labelledby="price-packages">
+          <h2 id="price-packages" className="h3">
+            {t(prices.packages.title, locale)}
+          </h2>
+          {prices.packages.note && <p className="price__note">{t(prices.packages.note, locale)}</p>}
+          <div className="table-wrap">
+            <table className="price__table">
+              <thead>
+                <tr>
+                  <th scope="col">{P.packageCol}</th>
+                  <th scope="col">{P.colPrice}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {prices.packages.items.map((it) => (
+                  <tr key={it.key}>
+                    <th scope="row">
+                      {it.lessons} {P.lessons}
+                    </th>
+                    <td className="price__sum">
+                      <b>{fmtPrice(it.price, locale, "KZT")}</b>
+                      {it.oldPrice && (
+                        <span>
+                          {" "}
+                          ({P.instead} <s>{fmtPrice(it.oldPrice, locale, "KZT")}</s>)
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
       <div className="price__excl">
         <h2 className="h3">{P.notInPrice}</h2>
         <p>{t(prices.notIncluded, locale)}</p>
       </div>
+      {prices.payment && (
+        <div className="price__excl">
+          <h2 className="h3">{P.paymentTitle}</h2>
+          <p>{t(prices.payment, locale)}</p>
+        </div>
+      )}
       <p className="small">
         {P.updated} {date.replace(/\.$/, "")}.
       </p>

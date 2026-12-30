@@ -10,7 +10,7 @@ reviewer: null
 published: "2026-12-09"
 updated: "2026-12-09"
 cover: "/images/snowboarders-gear-check.jpg"
-answer: "A private lesson suits you if you have only a few days in the mountains, feel nervous on the slope or want to work on a specific skill: 1.5 hours cost 45,000 KZT and 2 hours 60,000 KZT. A group lesson for 2–5 people at a similar level costs 40,000 KZT per person for 2 hours. Prices are the same for skiing and snowboarding; the ski pass and rental are paid separately."
+answer: "A private lesson suits you if you have only a few days in the mountains, feel nervous on the slope or want to work on a specific skill: 1.5 hours cost 100 USD and 2 hours 150 USD. A group lesson for 2–5 people at a similar level costs 85 USD per person for 2 hours. Prices are the same for skiing and snowboarding; the ski pass and rental are paid separately."
 relatedServices: [private-lessons, group-courses, ski-lessons]
 relatedTours: [shymbulak-snowboard-lessons]
 relatedArticles: [where-to-learn-ski-snowboard-almaty, ski-or-snowboard-for-beginners]
@@ -45,12 +45,12 @@ Prices are the same for skiing and snowboarding.
 
 | Format | Duration | Price |
 | --- | --- | --- |
-| Private | 1.5 hours | 45,000 KZT |
-| Private | 2 hours | 60,000 KZT |
-| Private, half day | 3 hours | 120,000 KZT |
-| Private, full day | 6 hours | 240,000 KZT |
-| Private night skiing | 2 hours | 80,000 KZT |
-| Group, 2–5 people | 2 hours | 40,000 KZT per person |
+| Private | 1.5 hours | 100 USD |
+| Private | 2 hours | 150 USD |
+| Private, half day | 3 hours | 300 USD |
+| Private, full day | 6 hours | 550 USD |
+| Private night skiing | 2 hours | 180 USD |
+| Group, 2–5 people | 2 hours | 85 USD per person |
 
 The ski pass and rental are not included: you buy the ski pass yourself at the resort. Please be fully equipped when the lesson starts. If your instructor helps you with rental, that time counts as lesson time.
 
